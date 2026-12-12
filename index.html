@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Minimarket Pepe Grillo · Cóctel por encargo</title>
+<meta name="description" content="Minimarket Pepe Grillo, Luis Matte Larraín 1075. Fiambrería, alimento de mascotas a granel, almacén y cóctel hecho en nuestra amasandería. Arma tu pedido y envíalo por WhatsApp.">
+<meta property="og:title" content="Minimarket Pepe Grillo · Cóctel por encargo">
+<meta property="og:description" content="Mini lunch, pan de canapé y roll de canela hechos por nosotros. Arma tu cóctel y pídelo por WhatsApp.">
+<meta property="og:image" content="logo.webp">
+<meta name="theme-color" content="#0c5f20">
+<link rel="icon" href="logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday shop, cheerful neighbourhood store
+   IDEA the store's own counter: green awning, the grillo mascot, a party tray you fill
+   PICTURE a cocktail tray drawn live, filling with the pieces and bottles chosen
+   COLOUR grillo green ground bands, deep green ink, sunny yellow accent, white paper
+   TYPE Baloo 2 (logo-like rounded lettering) + Nunito
+   LAYOUT hero: logo right, name+buttons left; phone: stacked. Cotizador: controls left, tray+summary sticky right; phone: tray on top, sticky total bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1a10);--paper:light-dark(#f3f9ef,#13251a);--ink:light-dark(#0f2e17,#e6f3e8);--soft:light-dark(#4c6352,#a8c1ae);--g:light-dark(#178a2c,#3cc35a);--g2:light-dark(#0c5f20,#7fe08f);--gfield:#1f9a35;--y:#ffc928;--line:light-dark(#d6e7d4,#244232);--red:light-dark(#c2410c,#fb923c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--g2);color:#fff;display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px,env(safe-area-inset-right,0px)) 10px max(5vw,16px,env(safe-area-inset-left,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--g2);z-index:10}
+.nav b{font-family:"Baloo 2";font-size:20px;flex:1;white-space:nowrap}
+.nav a{text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}
+.nav .wa{background:var(--y);color:#173d10;padding:8px 14px;border-radius:99px}
+@media(max-width:640px){.nav .lk{display:none}}
+.hero{background:radial-gradient(circle at 78% 50%,#5fd14b 0,#1f9a35 42%,#0f6e25 100%);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px);font-weight:800}
+.hero p{font-size:18px;max-width:34em;margin:14px 0 22px}
+.estado{display:inline-flex;gap:8px;align-items:center;background:rgba(0,0,0,.22);padding:6px 12px;border-radius:99px;font-weight:700;font-size:15px;margin-bottom:16px}
+.estado i{width:10px;height:10px;border-radius:50%;background:#bdbdbd}.estado.on i{background:var(--y);box-shadow:0 0 0 4px rgba(255,201,40,.3)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:14px 20px;font:800 17px Nunito,sans-serif;text-decoration:none;cursor:pointer;min-height:48px}
+.btn.y{background:var(--y);color:#173d10}.btn.w{background:#fff;color:#0f5f20}.btn.g{background:var(--g);color:#fff;width:100%}
+.btn:hover{filter:brightness(1.06)}.btn:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.logo{width:min(100%,360px);justify-self:center;filter:drop-shadow(0 18px 30px rgba(0,0,0,.25))}
+@media(max-width:720px){.hero .wrap{grid-template-columns:1fr}.logo{order:-1;width:190px}.hero h1{text-align:center}.hero p{text-align:center;margin-inline:auto}.btns,.estadow{justify-content:center;display:flex}}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.cat{background:var(--paper);border-radius:16px;padding:18px}
+.cat svg{width:44px;height:44px;display:block;margin-bottom:8px}
+.cat h3{font-size:22px}.cat p{margin:6px 0 0;color:var(--soft);font-size:15px}
+@media(max-width:900px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sec h2{font-size:clamp(32px,4.4vw,46px);color:var(--g2)}
+.lead{color:var(--soft);font-size:17px;margin:8px 0 0;max-width:46em}
+.coctel{background:var(--paper)}
+.pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.paso{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:16px;padding:12px 14px}
+.paso svg{width:64px;height:48px;flex:none}
+.paso b{display:block;font-family:"Baloo 2",Nunito,sans-serif;font-size:20px;line-height:1.1;color:var(--g2)}
+.paso span{font-size:14px;color:var(--soft)}
+@media(max-width:760px){.pasos{grid-template-columns:1fr}}
+.cot{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;margin-top:22px;align-items:start}
+@media(max-width:860px){.cot{grid-template-columns:1fr}}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.panel h3{font-size:22px;margin-bottom:10px}
+.pers{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pers output{font:800 40px "Baloo 2";color:var(--g);min-width:2.2em}
+input[type=range]{flex:1;accent-color:var(--g);height:30px;min-width:160px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.seg button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:9px 14px;font:700 15px Nunito;cursor:pointer;min-height:42px}
+.seg button.on{background:var(--g);border-color:var(--g);color:#fff}
+.prod{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:14px 0;border-top:1px solid var(--line);align-items:center}
+.prod:first-of-type{border-top:0}
+.prod b{font-size:17px}.prod small{display:block;color:var(--soft);font-size:14px}
+.tr{font-size:13px;color:var(--soft)}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.step button{width:44px;height:44px;border:0;background:var(--paper);color:var(--g2);font:800 22px Nunito;cursor:pointer}
+.step span{min-width:68px;text-align:center;font-weight:800;white-space:nowrap}
+.pp{grid-column:1/-1;display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
+.pp b{color:var(--ink);font-size:16px;white-space:nowrap}
+.beb{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.bb{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.bb div{flex:1;font-size:14px;line-height:1.25}.bb div b{display:block;font-size:15px}
+.bb .step button{width:36px;height:36px;font-size:18px}.bb .step span{min-width:30px}
+.sugb{background:color-mix(in srgb,var(--y) 28%,var(--bg));border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:15px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sugb button{border:0;background:var(--g);color:#fff;border-radius:99px;padding:8px 14px;font:800 14px Nunito;cursor:pointer}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}
+input,select,textarea{width:100%;font:16px Nunito;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--g);border-color:transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px;cursor:pointer}
+.opt input{width:auto;margin-top:4px;accent-color:var(--g)}
+.opt.off{opacity:.55;cursor:default}
+.side{position:sticky;top:76px}
+.tray{position:relative;height:250px;border-radius:18px;background:#173d10;overflow:hidden}
+.tray svg{position:absolute;inset:0;width:100%;height:100%}
+.res{padding:14px 2px}
+.res .l{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:15px}
+.res .l span:last-child{white-space:nowrap;font-weight:700}
+.tot{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);margin-top:8px;padding-top:10px}
+.tot b{font:800 34px "Baloo 2";color:var(--g)}
+.nota{font-size:14px;color:var(--soft);margin:8px 0 0}
+.err{color:var(--red);font-weight:700;font-size:15px;margin-top:10px}
+.bar{display:none}
+@media(max-width:860px){.side{position:static}.bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--g2);color:#fff;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}.bar b{font:800 24px "Baloo 2";flex:1}.bar a{background:var(--y);color:#173d10;padding:10px 14px;border-radius:12px;font-weight:800;text-decoration:none}body{padding-bottom:80px}}
+.donde .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:760px){.donde .wrap{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:16px}
+td{padding:9px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+tr.hoy td{color:var(--g);font-weight:800}
+.mapa{border-radius:18px;background:var(--paper);padding:18px}
+.mapa svg{width:100%;height:170px;display:block}
+.dato{font-size:18px;margin:4px 0}
+footer{background:var(--g2);color:#e7f6e9;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.muestra{font-size:13px;color:var(--soft);text-align:center;margin:0;padding:8px 16px;background:var(--paper)}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<script src="datos.js"></script>
+</head>
+<body>
+
+<nav class="nav"><b>Pepe Grillo</b><a class="lk" href="#coctel">Cóctel</a><a class="lk" href="#donde">Horario y ubicación</a><a class="wa" id="navWa" href="#">WhatsApp</a></nav>
+
+<header class="band hero"><div class="wrap">
+  <div>
+    <div class="estadow"><span class="estado" id="estado"><i></i><span>…</span></span></div>
+    <h1>Minimarket Pepe Grillo</h1>
+    <p>Tu almacén de barrio en <span class="dir">Luis Matte Larraín 1075</span>. Fiambrería al corte, alimento de mascotas a granel, bebidas y abarrotes, y nuestra propia amasandería de cóctel para tus celebraciones.</p>
+    <div class="btns"><a class="btn y" href="#coctel">Arma tu cóctel</a><a class="btn w" id="heroWa" href="#">Escríbenos</a></div>
+  </div>
+  <img class="logo" alt="Pepe Grillo, la mascota del minimarket" src="logo.webp">
+</div></header>
+
+<section class="band sec"><div class="wrap">
+  <h2>Lo que encuentras</h2>
+  <div class="cats">
+    <div class="cat"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="30" rx="18" ry="10" fill="#f4a6a0"/><ellipse cx="24" cy="26" rx="18" ry="10" fill="#f7c2bd"/><ellipse cx="24" cy="26" rx="7" ry="4" fill="#fbe3e0"/></svg><h3>Fiambrería</h3><p>Jamón, quesos y cecinas cortados en el momento, a tu gusto.</p></div>
+    <div class="cat"><svg viewBox="0 0 48 48"><path d="M12 14h24l-3 28H15z" fill="#c08a3e"/><path d="M12 14h24v6H12z" fill="#8a5a1e"/><circle cx="20" cy="30" r="3" fill="#5b3a12"/><circle cx="28" cy="33" r="3" fill="#5b3a12"/><circle cx="25" cy="26" r="2.5" fill="#5b3a12"/></svg><h3>Mascotas a granel</h3><p>Alimento para perros y gatos por kilo: llevas justo lo que necesitas.</p></div>
+    <div class="cat"><svg viewBox="0 0 48 48"><rect x="17" y="6" width="14" height="6" rx="2" fill="#178a2c"/><path d="M15 14h18v28a2 2 0 0 1-2 2H17a2 2 0 0 1-2-2z" fill="#d62828"/><rect x="15" y="22" width="18" height="9" fill="#fff"/></svg><h3>Almacén y bebidas</h3><p>Abarrotes, lácteos, bebidas frías, congelados y lo del día a día.</p></div>
+    <div class="cat"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="36" rx="20" ry="6" fill="#bfc7c1"/><ellipse cx="15" cy="30" rx="6" ry="4.5" fill="#e3a54a"/><ellipse cx="27" cy="30" rx="6" ry="4.5" fill="#e3a54a"/><ellipse cx="21" cy="24" rx="6" ry="4.5" fill="#f0bb62"/><rect x="18" y="22" width="6" height="2" fill="#f6d36b"/></svg><h3>Amasandería y cóctel</h3><p>Mini lunch, pan de canapé y roll de canela, hechos por nosotros para tu evento.</p></div>
+  </div>
+</div></section>
+
+<section class="band sec coctel" id="coctel"><div class="wrap">
+  <h2>Arma tu cóctel</h2>
+  <p class="lead">Todo lo hacemos nosotros, en la amasandería de Pepe Grillo: amasamos, rellenamos y horneamos tu pedido. Dinos cuántas personas son, ajusta las cantidades y envíanos el pedido por WhatsApp.</p>
+  <div class="pasos">
+    <div class="paso"><svg viewBox="0 0 64 48"><ellipse cx="32" cy="40" rx="26" ry="6" fill="#0c5f20" opacity=".18"/><path d="M8 22h48l-6 18H14z" fill="#178a2c"/><path d="M14 22c0-10 10-14 18-14s18 4 18 14z" fill="#f4dcae"/><path d="M22 16q10-6 20 0" fill="none" stroke="#e2c28a" stroke-width="2"/></svg><div><b>Amasamos</b><span>Masa propia, con nuestra receta.</span></div></div>
+    <div class="paso"><svg viewBox="0 0 64 48"><rect x="8" y="6" width="48" height="38" rx="5" fill="#3c4a40"/><rect x="14" y="14" width="36" height="22" rx="3" fill="#ffb03b"/><ellipse cx="24" cy="28" rx="6" ry="4" fill="#c9772a"/><ellipse cx="38" cy="28" rx="6" ry="4" fill="#c9772a"/><circle cx="16" cy="10" r="1.6" fill="#ffc928"/><circle cx="22" cy="10" r="1.6" fill="#ffc928"/></svg><div><b>Horneamos para ti</b><span>Se hace para tu pedido, no se guarda en vitrina.</span></div></div>
+    <div class="paso"><svg viewBox="0 0 64 48"><ellipse cx="32" cy="36" rx="28" ry="8" fill="#b8c2bc"/><ellipse cx="32" cy="34" rx="26" ry="7" fill="#eef2f0"/><ellipse cx="22" cy="31" rx="7" ry="4" fill="#e0a14a"/><ellipse cx="34" cy="32" rx="7" ry="4" fill="#e0a14a"/><ellipse cx="28" cy="27" rx="7" ry="4" fill="#efbb62"/><ellipse cx="42" cy="28" rx="7" ry="4" fill="#efbb62"/></svg><div><b>Lo retiras listo</b><span>Pide con 24 horas de anticipación.</span></div></div>
+  </div>
+  <div class="cot">
+    <div>
+      <div class="panel">
+        <h3>¿Cuántas personas?</h3>
+        <div class="pers"><output id="nPers">30</output><input type="range" id="pers" min="5" max="150" step="5" value="30" aria-label="Personas"></div>
+        <div class="seg" id="tipo"><button type="button" data-v="0" class="on">Picoteo</button><button type="button" data-v="1">El cóctel es la comida</button></div>
+        <p class="nota" id="sugTxt"></p>
+      </div>
+      <div class="panel" id="prods"><h3>Productos</h3></div>
+      <div class="panel"><h3>Bebidas para acompañar</h3><div class="sugb" id="sugBeb"></div><div class="beb" id="bebs"></div><p class="nota">Bebidas desechables según stock del local; te confirmamos al responder. <span id="act"></span></p></div>
+      <div class="panel">
+        <h3>Tus datos</h3>
+        <form id="form" novalidate>
+          <label for="nom">Nombre</label><input id="nom" autocomplete="name" placeholder="Nombre y apellido">
+          <label for="tel">Teléfono</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="9 1234 5678">
+          <div class="two"><div><label for="dia">Día de retiro</label><input id="dia" type="date"></div><div><label for="hora">Hora</label><select id="hora"></select></div></div>
+          <label>Entrega</label>
+          <div class="opt"><input type="radio" checked id="ret" name="ent"><div><b>Retiro en el local</b><br><span class="nota"><span class="dir">Luis Matte Larraín 1075</span></span></div></div>
+          <div class="opt off"><input type="radio" disabled name="ent"><div><b>Despacho a domicilio</b><br><span class="nota">Muy pronto</span></div></div>
+          <label>Pago</label>
+          <label class="opt" for="pAb"><input type="radio" id="pAb" name="pago" checked><div><b>Abono del <span id="pctAb">20</span>% <span id="txAb"></span></b><br><span class="nota">El resto lo pagas al retirar.</span></div></label>
+          <label class="opt" for="pTo"><input type="radio" id="pTo" name="pago"><div><b>Pago total <span id="txTo"></span></b><br><span class="nota">Retiras sin pagar nada más.</span></div></label>
+          <label for="obs">Comentarios (opcional)</label><textarea id="obs" rows="2" placeholder="Ej: la mitad sin queso"></textarea>
+        </form>
+      </div>
+    </div>
+    <aside class="side">
+      <div class="tray"><svg id="tray" role="img" aria-label="Bandeja con tu pedido"></svg></div>
+      <div class="res" id="res"></div>
+      <a class="btn g" id="enviar" href="#">Enviar pedido por WhatsApp</a>
+      <p class="err" id="err" hidden></p>
+      <p class="nota">Al enviar se abre WhatsApp con tu pedido escrito. Te respondemos con los datos para transferir; el pedido queda confirmado cuando recibimos el pago.</p>
+    </aside>
+  </div>
+</div></section>
+
+<section class="band sec donde" id="donde"><div class="wrap">
+  <div>
+    <h2>Horario</h2>
+    <table id="horario"></table>
+  </div>
+  <div>
+    <h2>Dónde estamos</h2>
+    <div class="mapa">
+      <svg viewBox="0 0 400 170" aria-hidden="true"><rect width="400" height="170" fill="#e4efdf"/><path d="M0 110h400M150 0v170M300 0v170" stroke="#fff" stroke-width="18"/><path d="M0 40h400" stroke="#fff" stroke-width="10"/><g transform="translate(150 110)"><path d="M0-6c-16 0-26-12-26-26a26 26 0 0 1 52 0c0 14-10 26-26 26z" fill="#178a2c" transform="translate(0 -6)"/><circle cy="-38" r="9" fill="#ffc928"/></g></svg>
+      <p class="dato"><b><span class="dir">Luis Matte Larraín 1075</span></b></p>
+      <p class="dato" id="waTxt">WhatsApp: +56 9 5747 6909</p>
+      <div class="btns" style="margin-top:12px"><a class="btn y" href="https://www.google.com/maps/search/?api=1&query=Luis+Matte+Larra%C3%ADn+1075" target="_blank" rel="noopener">Cómo llegar</a><a class="btn w" id="dondeWa" href="#" style="border:1px solid var(--line)">Escribir</a></div>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap"><span>Minimarket Pepe Grillo · <span class="dir">Luis Matte Larraín 1075</span></span><span>Efectivo, débito, crédito y transferencia</span></div></footer>
+<div class="bar"><b id="barTot">$0</b><a id="barBtn" href="#coctel">Ver pedido</a></div>
+
+<script>
+{
+const D=window.PG_DATOS||null;
+if(!D){document.getElementById("coctel").insertAdjacentHTML("afterbegin",'<p class="err" style="text-align:center">No pudimos cargar los productos. Escríbenos por WhatsApp.</p>')}
+const NEG=D?D.negocio:{whatsapp:"56957476909",direccion:"Luis Matte Larraín 1075",abono:20,anticipacion:24,horario:[[7,22],[7,22],[7,22],[7,22],[7,22],[11,22],[11,22]]};
+const WA=NEG.whatsapp, ABONO=NEG.abono/100, ANT=NEG.anticipacion||24;
+const PRODS=(D?D.coctel:[]).map((p,i)=>Object.assign({},p,{on:i===0}));
+const BEBS=(D?D.bebidas:[]).map(b=>Object.assign({},b,{q:0}));
+const COL={c:"#3b1d12",k:"#2b2b2b",o:"#f28c28",y:"#ffd23f",r:"#b7473a",g:"#7cc96b",w:"#9ad4f0"};
+const $=s=>document.querySelector(s);
+const plata=n=>"$"+Math.round(n).toLocaleString("es-CL");
+const num=n=>(Math.round(n*100)/100).toLocaleString("es-CL");
+let pers=30,principal=false;
+PRODS.forEach(p=>p.q=0);
+function precio(p,q){if(q<=0)return 0;const t=p.tr.find(t=>Math.abs(t[0]-q)<1e-4);if(t)return t[1];let b=p.tr[0];p.tr.forEach(t=>{if(t[0]<=q)b=t});return Math.round(q*b[1]/b[0]/100)*100}
+function sugerido(p){const pp=principal?p.pri:p.pic;let q;if(p.kilo){q=Math.ceil(pers*pp/p.porKg*2)/2}else{q=Math.ceil(pers*pp);if(q>=10)q=Math.ceil(q/5)*5}return Math.max(q,p.min)}
+function sugerir(){PRODS.forEach(p=>{if(p.on)p.q=sugerido(p)});}
+function paso(p){return p.kilo?0.5:5}
+function cuantasBeb(){return Math.max(1,Math.ceil(pers*0.4/3))}
+function rProds(){
+ $("#prods").innerHTML="<h3>Productos</h3>"+PRODS.map((p,i)=>{const q=p.q;const tr=p.tr.map(t=>(p.kilo?num(t[0])+" kg":t[0])+" = "+plata(t[1])).join(" · ");
+  return `<div class="prod"><div><b>${p.n}</b><small>${p.d}</small><span class="tr">${tr}</span></div>
+  <div class="step"><button type="button" data-i="${i}" data-d="-1" aria-label="Menos">−</button><span>${q?(p.kilo?num(q)+" kg":q):"—"}</span><button type="button" data-i="${i}" data-d="1" aria-label="Más">+</button></div>
+  <div class="pp"><span>${q?(p.kilo?"≈ "+Math.round(q*p.porKg)+" unidades":"alcanza para "+Math.floor(q/(principal?p.pri:p.pic))+" personas"):"No incluido"}</span><b>${q?plata(precio(p,q)):""}</b></div></div>`}).join("");
+}
+function rBebs(){
+ const n=cuantasBeb();
+ if(!BEBS.length){$("#sugBeb").innerHTML="<span>Pregúntanos por bebidas al confirmar tu pedido.</span>";$("#bebs").innerHTML="";return}
+ $("#sugBeb").innerHTML=`<span>Para ${pers} personas sugerimos unos <b>${num(pers*0.4)} litros</b>: ${n} bebidas de 3 L.</span><button type="button" id="ponBeb">Agregar sugerencia</button>`;
+ $("#bebs").innerHTML=BEBS.map((b,i)=>`<div class="bb"><div><b>${b.n}</b>${plata(b.p)}</div><div class="step"><button type="button" data-b="${i}" data-d="-1" aria-label="Menos">−</button><span>${b.q}</span><button type="button" data-b="${i}" data-d="1" aria-label="Más">+</button></div></div>`).join("");
+}
+function lineas(){const L=[];PRODS.forEach(p=>{if(p.q>0)L.push([(p.kilo?num(p.q)+" kg ":p.q+" ")+p.n,precio(p,p.q)])});BEBS.forEach(b=>{if(b.q>0)L.push([b.q+" "+b.n,b.q*b.p])});return L}
+function rRes(){
+ const L=lineas(),t=L.reduce((s,l)=>s+l[1],0),ab=Math.ceil(t*ABONO/100)*100;
+ $("#res").innerHTML=(L.length?L.map(l=>`<div class="l"><span>${l[0]}</span><span>${plata(l[1])}</span></div>`).join(""):`<p class="nota">Elige productos para ver el total.</p>`)+`<div class="tot"><span>Total</span><b>${plata(t)}</b></div>`+(t?`<p class="nota">Abono ${NEG.abono}%: <b>${plata(ab)}</b> · resto al retirar: ${plata(t-ab)}</p>`:"");
+ $("#txAb").textContent=t?"("+plata(ab)+")":"";$("#txTo").textContent=t?"("+plata(t)+")":"";
+ $("#barTot").textContent=plata(t);
+ const p0=PRODS.find(p=>!p.kilo)||PRODS[0];$("#sugTxt").textContent=p0?(principal?"Calculamos porciones de comida principal: ":"Calculamos porciones de picoteo: ")+num(principal?p0.pri:p0.pic)+" "+p0.n.toLowerCase()+" por persona.":"";
+ dibujar();enlace();
+}
+function todo(){rProds();rBebs();rRes()}
+function dibujar(){
+ const s=$("#tray"),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+ const cx=W*0.38,cy=H*0.6,rx=Math.min(W*0.29,128),ry=Math.min(H*0.22,52);
+ let g=`<defs><radialGradient id="tg" cx=".5" cy=".4"><stop offset="0" stop-color="#eef2f0"/><stop offset="1" stop-color="#b8c2bc"/></radialGradient></defs>`;
+ g+=`<ellipse cx="${cx}" cy="${cy+10}" rx="${rx+8}" ry="${ry+8}" fill="#0c2608"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#tg)"/><ellipse cx="${cx}" cy="${cy}" rx="${rx-10}" ry="${ry-8}" fill="none" stroke="#fff" stroke-opacity=".6"/>`;
+ const piezas=[];PRODS.forEach(p=>{if(!p.q)return;const u=p.kilo?p.q*p.porKg:p.q;const k=Math.min(60,Math.ceil(u/3));for(let i=0;i<k;i++)piezas.push(p.cod)});
+ piezas.sort(()=>rnd()-.5);
+ const tot=piezas.length;piezas.slice(0,70).forEach((c,i)=>{const a=rnd()*Math.PI*2,r=Math.sqrt(rnd())*.82;const x=cx+Math.cos(a)*r*(rx-18),y=cy+Math.sin(a)*r*(ry-12)-6;
+  if(c==="MINILUNCH")g+=`<g transform="translate(${x} ${y}) rotate(${(rnd()-.5)*40})"><ellipse rx="13" ry="8" fill="#d48b34"/><ellipse ry="6" rx="11" cy="-2" fill="#eeb55c"/><rect x="-7" y="-1" width="14" height="2.5" fill="#f6d36b"/></g>`;
+  else if(c==="ROLLCOCTEL")g+=`<g transform="translate(${x} ${y})"><circle r="9" fill="#c47a3a"/><path d="M0 0a3 3 0 0 1 4 2a5 5 0 0 1-8 1a7 7 0 0 1 11-5" fill="none" stroke="#7a3f12" stroke-width="1.6"/></g>`;
+  else g+=`<g transform="translate(${x} ${y}) rotate(${(rnd()-.5)*60})"><ellipse rx="${c==="CANAPEOV"?9:7}" ry="${c==="CANAPEOV"?5:7}" fill="#f1c98a"/><ellipse rx="${c==="CANAPEOV"?7:5}" ry="${c==="CANAPEOV"?3.5:5}" cy="-1" fill="#f8deb0"/></g>`});
+ if(!tot)g+=`<text x="${cx}" y="${cy+5}" text-anchor="middle" fill="#5b6b61" font-family="Nunito" font-weight="800" font-size="15">Tu bandeja está vacía</text>`;
+ let bx=W-24;const bot=[];BEBS.forEach(b=>{for(let i=0;i<b.q;i++)bot.push(b)});bot.slice(0,8).forEach((b,i)=>{const h=b.l>=3?104:b.l>=2?88:72,w=b.l>=3?26:22,x=bx-w,y=H-16-h;bx-=w+6;
+  g+=`<g><rect x="${x+w*.32}" y="${y-10}" width="${w*.36}" height="12" rx="3" fill="#e6e6e6"/><path d="M${x} ${y+16}q0-14 ${w*.3}-16h${w*.4}q${w*.3} 2 ${w*.3} 16v${h-20}q0 4-4 4h${-w+8}q-4 0-4-4z" fill="${COL[b.c]}" opacity=".92"/><rect x="${x}" y="${y+h*.42}" width="${w}" height="${h*.22}" fill="#fff" opacity=".85"/><rect x="${x+3}" y="${y+18}" width="3" height="${h-30}" fill="#fff" opacity=".35"/></g>`});
+ g+=`<text x="18" y="30" fill="#ffc928" font-family="Baloo 2" font-weight="800" font-size="22">${pers} personas</text><text x="18" y="${H-16}" fill="#cfe8c8" font-family="Nunito" font-weight="700" font-size="13">Hecho a mano en nuestra amasandería</text>`;
+ s.innerHTML=g;
+}
+const ro=new ResizeObserver(dibujar);ro.observe($("#tray"));
+function texto(){
+ const L=lineas(),t=L.reduce((s,l)=>s+l[1],0),ab=Math.ceil(t*ABONO/100)*100,total=$("#pTo").checked;
+ const d=$("#dia").value?new Date($("#dia").value+"T12:00"):null;
+ return "Hola Pepe Grillo! Quiero hacer este pedido de cóctel:\n"+L.map(l=>"• "+l[0]+": "+plata(l[1])).join("\n")+"\n\nTotal: "+plata(t)+"\nPara: "+pers+" personas"+
+  "\nRetiro en el local: "+(d?d.toLocaleDateString("es-CL",{weekday:"long",day:"numeric",month:"long"}):"?")+" a las "+$("#hora").value+
+  "\nNombre: "+$("#nom").value.trim()+"\nTeléfono: "+$("#tel").value.trim()+"\nPago: "+(total?"pago total "+plata(t):"abono "+NEG.abono+"% "+plata(ab)+" (resto al retirar)")+" por transferencia"+($("#obs").value.trim()?"\nComentarios: "+$("#obs").value.trim():"");
+}
+function faltas(){const f=[];if(!lineas().some(l=>!/ L$/.test(l[0])))f.push("elige al menos un producto de cóctel");if(!$("#nom").value.trim())f.push("tu nombre");if($("#tel").value.replace(/\D/g,"").length<8)f.push("tu teléfono");
+ const d=$("#dia").value,h=$("#hora").value;if(!d)f.push("el día de retiro");else{const e=new Date(d+"T"+h);if(e-new Date()<ANT*36e5)f.push("un día y hora con "+ANT+" horas de anticipación")}return f}
+function enlace(){const f=faltas();$("#enviar").href=f.length?"#":"https://wa.me/"+WA+"?text="+encodeURIComponent(texto());$("#enviar").target=f.length?"":"_blank"}
+$("#enviar").addEventListener("click",e=>{const f=faltas();if(f.length){e.preventDefault();$("#err").hidden=false;$("#err").textContent="Falta: "+f.join(", ")+"."}else $("#err").hidden=true});
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-d]");if(b){const d=+b.dataset.d;
+ if(b.dataset.i!=null){const p=PRODS[+b.dataset.i];if(d>0)p.q=p.q?+(p.q+paso(p)).toFixed(2):sugerido(p);else p.q=p.q-paso(p)<p.min?0:+(p.q-paso(p)).toFixed(2);p.on=p.q>0;rProds()}
+ else{const x=BEBS[+b.dataset.b];x.q=Math.max(0,x.q+d);rBebs()}rRes();return}
+ if(e.target.id==="ponBeb"){const n=cuantasBeb();BEBS.forEach(b=>b.q=0);const g=BEBS.filter(b=>b.l>=3&&b.c!=="w").sort((x,y)=>(y.s||0)-(x.s||0)).slice(0,3);const k=g.length?g:BEBS.slice(0,3);k.forEach((b,i)=>b.q=Math.floor(n/k.length)+(i<n%k.length?1:0));rBebs();rRes()}
+ const t=e.target.closest("#tipo button");if(t){principal=t.dataset.v==="1";document.querySelectorAll("#tipo button").forEach(x=>x.classList.toggle("on",x===t));sugerir();todo()}});
+$("#pers").addEventListener("input",e=>{pers=+e.target.value;$("#nPers").textContent=pers;sugerir();todo()});
+document.querySelectorAll("#form input,#form select,#form textarea").forEach(x=>x.addEventListener("input",()=>{rRes();if(!$("#err").hidden)$("#err").textContent=faltas().length?"Falta: "+faltas().join(", ")+".":"";}));
+// horario
+const HOR=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"].map((d,i)=>[d,NEG.horario[i][0],NEG.horario[i][1]]);
+const hoy=new Date(),di=(hoy.getDay()+6)%7;
+$("#horario").innerHTML=HOR.map((h,i)=>`<tr class="${i===di?"hoy":""}"><td>${h[0]}${i===di?" (hoy)":""}</td><td>${h[1]}:00 a ${h[2]}:00</td></tr>`).join("");
+const hh=hoy.getHours()+hoy.getMinutes()/60,ab=hh>=HOR[di][1]&&hh<HOR[di][2];
+$("#estado").classList.toggle("on",ab);$("#estado span").textContent=ab?"Abierto ahora · hasta las "+HOR[di][2]+":00":"Cerrado ahora · abrimos a las "+HOR[(hh>=HOR[di][2]?(di+1)%7:di)][1]+":00";
+// días y horas de retiro
+const pad=n=>String(n).padStart(2,"0"),iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const man=new Date(hoy.getTime()+ANT*36e5);$("#dia").min=iso(man);$("#dia").value=iso(new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate()+2));
+function horas(){const d=$("#dia").value?new Date($("#dia").value+"T12:00"):man,k=(d.getDay()+6)%7,a=HOR[k][1]+1,v=$("#hora").value;let o="";for(let h=a;h<=HOR[k][2]-1;h+=.5)o+=`<option>${pad(Math.floor(h))}:${h%1?"30":"00"}</option>`;$("#hora").innerHTML=o;$("#hora").value=v&&o.includes(v)?v:"18:00"}
+$("#dia").addEventListener("change",horas);horas();
+const msg=encodeURIComponent("Hola Pepe Grillo! Tengo una consulta:");["#navWa","#heroWa","#dondeWa"].forEach(s=>{$(s).href="https://wa.me/"+WA+"?text="+msg;$(s).target="_blank"});
+$("#pctAb").textContent=NEG.abono;
+document.querySelectorAll(".dir").forEach(x=>x.textContent=NEG.direccion);const mp=document.querySelector('a[href^="https://www.google.com/maps"]');if(mp)mp.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(NEG.direccion);
+const w=String(WA);$("#waTxt").textContent="WhatsApp: +"+w.slice(0,2)+" "+w.slice(2,3)+" "+w.slice(3,7)+" "+w.slice(7);
+if(D&&D.actualizado)$("#act").textContent="Precios actualizados el "+D.actualizado.slice(8,10)+"-"+D.actualizado.slice(5,7)+"-"+D.actualizado.slice(0,4)+".";
+sugerir();todo();
+}
+</script>
+</body>
+</html>
