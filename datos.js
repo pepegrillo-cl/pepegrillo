@@ -1,6 +1,6 @@
 // Pepe Grillo: datos de la página (los arma el Ecosistema; no editar a mano)
-window.PG_DATOS={"actualizado":"2026-12-12 19:38",
-"negocio":{"nombre":"Minimarket Pepe Grillo","direccion":"Luis Matte Larraín 1075","whatsapp":"56957476909","abono":20,"anticipacion":24,"horario":[[7,22],[7,22],[7,22],[7,22],[7,22],[11,22],[11,22]]},
+window.PG_DATOS={"actualizado":"2026-12-12 21:08",
+"negocio":{"nombre":"Minimarket Pepe Grillo","direccion":"Luis Matte Larraín 1075","whatsapp":"56935347873","abono":20,"anticipacion":24,"horario":[[7,22],[7,22],[7,22],[7,22],[7,22],[11,22],[11,22]]},
 "coctel":[
 {"cod":"MINILUNCH","n":"Mini lunch jamón y queso","d":"Formato cóctel.","kilo":false,"porKg":0,"tr":[[50,10000],[90,16000],[120,21000]],"min":50,"pic":3,"pri":5},
 {"cod":"CANAPEOV","n":"Pan de canapé ovalado","d":"Pancitos para rellenar (≈ 75 por kilo).","kilo":true,"porKg":75,"tr":[[0.5,2300],[1,4500]],"min":0.5,"pic":3.5,"pri":7},
