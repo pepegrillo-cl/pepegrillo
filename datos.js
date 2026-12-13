@@ -1,5 +1,5 @@
 // Pepe Grillo: datos de la página (los arma el Ecosistema; no editar a mano)
-window.PG_DATOS={"actualizado":"2026-12-12 21:08",
+window.PG_DATOS={"actualizado":"2026-12-12 21:09",
 "negocio":{"nombre":"Minimarket Pepe Grillo","direccion":"Luis Matte Larraín 1075","whatsapp":"56935347873","abono":20,"anticipacion":24,"horario":[[7,22],[7,22],[7,22],[7,22],[7,22],[11,22],[11,22]]},
 "coctel":[
 {"cod":"MINILUNCH","n":"Mini lunch jamón y queso","d":"Formato cóctel.","kilo":false,"porKg":0,"tr":[[50,10000],[90,16000],[120,21000]],"min":50,"pic":3,"pri":5},
@@ -10,6 +10,7 @@ window.PG_DATOS={"actualizado":"2026-12-12 21:08",
 {"cod":"7801620005085","n":"Bilz Zero 3 L","p":1990,"l":3,"c":"r","s":3},
 {"cod":"7801610323236","n":"Coca-Cola 3 L","p":3500,"l":3,"c":"c","s":6},
 {"cod":"7801610003084","n":"Fanta 3 L","p":3500,"l":3,"c":"o","s":2},
+{"cod":"7801620001223","n":"Kem 3 L","p":2900,"l":3,"c":"y","s":6},
 {"cod":"7801620017552","n":"Pepsi 3 L","p":2900,"l":3,"c":"c","s":2},
 {"cod":"7801620016203","n":"7UP 2 L","p":1850,"l":2,"c":"g","s":1},
 {"cod":"7801620855161","n":"7UP Zero 2 L","p":1500,"l":2,"c":"g","s":1},
