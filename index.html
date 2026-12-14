@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Minimarket Pepe Grillo · Cóctel por encargo</title>
-<meta name="description" content="Minimarket Pepe Grillo, Luis Matte Larraín 1075. Fiambrería, alimento de mascotas a granel, almacén y cóctel hecho en nuestra amasandería. Arma tu pedido y envíalo por WhatsApp.">
+<meta name="description" content="Minimarket Pepe Grillo, Luis Matte Larraín 1075. Fiambrería, alimento de mascotas a granel, almacén y cóctel hecho a mano en nuestra panadería artesanal. Arma tu pedido y envíalo por WhatsApp.">
 <meta property="og:title" content="Minimarket Pepe Grillo · Cóctel por encargo">
 <meta property="og:description" content="Mini lunch, pan de canapé y roll de canela hechos por nosotros. Arma tu cóctel y pídelo por WhatsApp.">
 <meta property="og:image" content="logo.webp">
@@ -114,6 +114,19 @@ tr.hoy td{color:var(--g);font-weight:800}
 footer{background:var(--g2);color:#e7f6e9;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 .muestra{font-size:13px;color:var(--soft);text-align:center;margin:0;padding:8px 16px;background:var(--paper)}
+section[id]{scroll-margin-top:72px}
+.nosotros{background:var(--bg)}
+.quienes{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
+.quienes .lead{margin-top:12px}
+.anos{background:var(--g2);color:#fff;border-radius:20px;padding:22px 26px;text-align:center;max-width:220px}
+.anos b{display:block;font:800 64px/1 "Baloo 2",Nunito,sans-serif;color:var(--y)}
+.anos span{font-weight:700;font-size:15px}
+.sec h2.sub{margin-top:34px;font-size:clamp(26px,3.4vw,36px)}
+.valores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:16px}
+.valor{background:var(--paper);border-radius:16px;padding:18px;border-top:5px solid var(--g)}
+.valor h3{font-size:21px;color:var(--g2)}
+.valor p{margin:8px 0 0;color:var(--soft);font-size:15px}
+@media(max-width:640px){.quienes{grid-template-columns:1fr}.anos{max-width:none}}
 img{max-width:100%}
 [hidden]{display:none!important}
 </style>
@@ -121,17 +134,36 @@ img{max-width:100%}
 </head>
 <body>
 
-<nav class="nav"><b>Pepe Grillo</b><a class="lk" href="#coctel">Cóctel</a><a class="lk" href="#donde">Horario y ubicación</a><a class="wa" id="navWa" href="#">WhatsApp</a></nav>
+<nav class="nav"><b>Pepe Grillo</b><a class="lk" href="#nosotros">Nosotros</a><a class="lk" href="#coctel">Cóctel</a><a class="lk" href="#donde">Horario y ubicación</a><a class="wa" id="navWa" href="#">WhatsApp</a></nav>
 
 <header class="band hero"><div class="wrap">
   <div>
     <div class="estadow"><span class="estado" id="estado"><i></i><span>…</span></span></div>
     <h1>Minimarket Pepe Grillo</h1>
-    <p>Tu almacén de barrio en <span class="dir">Luis Matte Larraín 1075</span>. Fiambrería al corte, alimento de mascotas a granel, bebidas y abarrotes, y nuestra propia amasandería de cóctel para tus celebraciones.</p>
+    <p>Tu almacén de barrio en <span class="dir">Luis Matte Larraín 1075</span>. Fiambrería al corte, alimento de mascotas a granel, bebidas y abarrotes, y nuestra panadería artesanal, con cóctel hecho a mano para tus celebraciones.</p>
     <div class="btns"><a class="btn y" href="#coctel">Arma tu cóctel</a><a class="btn w" id="heroWa" href="#">Escríbenos</a></div>
   </div>
   <img class="logo" alt="Pepe Grillo, la mascota del minimarket" src="logo.webp">
 </div></header>
+
+<section class="band sec nosotros" id="nosotros"><div class="wrap">
+  <div class="quienes">
+    <div>
+      <h2>Quiénes somos</h2>
+      <p class="lead">Pepe Grillo nació de un sueño: tener una panadería y una tienda propias, hechas con las manos y con el corazón. Hoy ese sueño atiende a nuestro barrio todos los días.</p>
+      <p class="lead">Este almacén lleva casi 30 años acompañando al barrio. Con un nuevo nombre y una nueva administración, mantenemos la tradición con la que empezó: un lugar cercano, donde los vecinos se conocen y se sienten en casa.</p>
+    </div>
+    <div class="anos"><span>casi</span><b>30</b><span>años en el barrio</span></div>
+  </div>
+  <h2 class="sub">Nuestros valores</h2>
+  <div class="valores">
+    <div class="valor"><h3>Palabra cumplida</h3><p>Lo que decimos, lo hacemos. Si nos comprometemos con un pedido, una fecha o un precio, cumplimos.</p></div>
+    <div class="valor"><h3>Calidez familiar</h3><p>Somos un negocio de familia y así atendemos: con cercanía, con respeto y con tiempo para cada cliente. Queremos que cada persona que entre se sienta parte de Pepe Grillo.</p></div>
+    <div class="valor"><h3>Hecho por nosotros</h3><p>En nuestra panadería preparamos a mano lo que llevas a tu mesa, con recetas de familia que hemos ido perfeccionando con el tiempo.</p></div>
+    <div class="valor"><h3>Tradición que sigue viva</h3><p>Honramos casi tres décadas de historia de este almacén y las seguimos construyendo día a día junto a nuestros vecinos.</p></div>
+    <div class="valor"><h3>Compromiso con nuestra comunidad</h3><p>Trabajamos con honestidad y responsabilidad, como buenos ciudadanos que aportan a su barrio y a la sociedad.</p></div>
+  </div>
+</div></section>
 
 <section class="band sec"><div class="wrap">
   <h2>Lo que encuentras</h2>
@@ -139,13 +171,13 @@ img{max-width:100%}
     <div class="cat"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="30" rx="18" ry="10" fill="#f4a6a0"/><ellipse cx="24" cy="26" rx="18" ry="10" fill="#f7c2bd"/><ellipse cx="24" cy="26" rx="7" ry="4" fill="#fbe3e0"/></svg><h3>Fiambrería</h3><p>Jamón, quesos y cecinas cortados en el momento, a tu gusto.</p></div>
     <div class="cat"><svg viewBox="0 0 48 48"><path d="M12 14h24l-3 28H15z" fill="#c08a3e"/><path d="M12 14h24v6H12z" fill="#8a5a1e"/><circle cx="20" cy="30" r="3" fill="#5b3a12"/><circle cx="28" cy="33" r="3" fill="#5b3a12"/><circle cx="25" cy="26" r="2.5" fill="#5b3a12"/></svg><h3>Mascotas a granel</h3><p>Alimento para perros y gatos por kilo: llevas justo lo que necesitas.</p></div>
     <div class="cat"><svg viewBox="0 0 48 48"><rect x="17" y="6" width="14" height="6" rx="2" fill="#178a2c"/><path d="M15 14h18v28a2 2 0 0 1-2 2H17a2 2 0 0 1-2-2z" fill="#d62828"/><rect x="15" y="22" width="18" height="9" fill="#fff"/></svg><h3>Almacén y bebidas</h3><p>Abarrotes, lácteos, bebidas frías, congelados y lo del día a día.</p></div>
-    <div class="cat"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="36" rx="20" ry="6" fill="#bfc7c1"/><ellipse cx="15" cy="30" rx="6" ry="4.5" fill="#e3a54a"/><ellipse cx="27" cy="30" rx="6" ry="4.5" fill="#e3a54a"/><ellipse cx="21" cy="24" rx="6" ry="4.5" fill="#f0bb62"/><rect x="18" y="22" width="6" height="2" fill="#f6d36b"/></svg><h3>Amasandería y cóctel</h3><p>Mini lunch, pan de canapé y roll de canela, hechos por nosotros para tu evento.</p></div>
+    <div class="cat"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="36" rx="20" ry="6" fill="#bfc7c1"/><ellipse cx="15" cy="30" rx="6" ry="4.5" fill="#e3a54a"/><ellipse cx="27" cy="30" rx="6" ry="4.5" fill="#e3a54a"/><ellipse cx="21" cy="24" rx="6" ry="4.5" fill="#f0bb62"/><rect x="18" y="22" width="6" height="2" fill="#f6d36b"/></svg><h3>Panadería y cóctel</h3><p>Mini lunch, pan de canapé y roll de canela, hechos por nosotros para tu evento.</p></div>
   </div>
 </div></section>
 
 <section class="band sec coctel" id="coctel"><div class="wrap">
   <h2>Arma tu cóctel</h2>
-  <p class="lead">Todo lo hacemos nosotros, en la amasandería de Pepe Grillo: amasamos, rellenamos y horneamos tu pedido. Dinos cuántas personas son, ajusta las cantidades y envíanos el pedido por WhatsApp.</p>
+  <p class="lead">Todo lo hacemos nosotros, a mano, en la panadería artesanal de Pepe Grillo: amasamos, rellenamos y horneamos tu pedido. Dinos cuántas personas son, ajusta las cantidades y envíanos el pedido por WhatsApp.</p>
   <div class="pasos">
     <div class="paso"><svg viewBox="0 0 64 48"><ellipse cx="32" cy="40" rx="26" ry="6" fill="#0c5f20" opacity=".18"/><path d="M8 22h48l-6 18H14z" fill="#178a2c"/><path d="M14 22c0-10 10-14 18-14s18 4 18 14z" fill="#f4dcae"/><path d="M22 16q10-6 20 0" fill="none" stroke="#e2c28a" stroke-width="2"/></svg><div><b>Amasamos</b><span>Masa propia, con nuestra receta.</span></div></div>
     <div class="paso"><svg viewBox="0 0 64 48"><rect x="8" y="6" width="48" height="38" rx="5" fill="#3c4a40"/><rect x="14" y="14" width="36" height="22" rx="3" fill="#ffb03b"/><ellipse cx="24" cy="28" rx="6" ry="4" fill="#c9772a"/><ellipse cx="38" cy="28" rx="6" ry="4" fill="#c9772a"/><circle cx="16" cy="10" r="1.6" fill="#ffc928"/><circle cx="22" cy="10" r="1.6" fill="#ffc928"/></svg><div><b>Horneamos para ti</b><span>Se hace para tu pedido, no se guarda en vitrina.</span></div></div>
@@ -262,7 +294,7 @@ function dibujar(){
  if(!tot)g+=`<text x="${cx}" y="${cy+5}" text-anchor="middle" fill="#5b6b61" font-family="Nunito" font-weight="800" font-size="15">Tu bandeja está vacía</text>`;
  let bx=W-24;const bot=[];BEBS.forEach(b=>{for(let i=0;i<b.q;i++)bot.push(b)});bot.slice(0,8).forEach((b,i)=>{const h=b.l>=3?104:b.l>=2?88:72,w=b.l>=3?26:22,x=bx-w,y=H-16-h;bx-=w+6;
   g+=`<g><rect x="${x+w*.32}" y="${y-10}" width="${w*.36}" height="12" rx="3" fill="#e6e6e6"/><path d="M${x} ${y+16}q0-14 ${w*.3}-16h${w*.4}q${w*.3} 2 ${w*.3} 16v${h-20}q0 4-4 4h${-w+8}q-4 0-4-4z" fill="${COL[b.c]}" opacity=".92"/><rect x="${x}" y="${y+h*.42}" width="${w}" height="${h*.22}" fill="#fff" opacity=".85"/><rect x="${x+3}" y="${y+18}" width="3" height="${h-30}" fill="#fff" opacity=".35"/></g>`});
- g+=`<text x="18" y="30" fill="#ffc928" font-family="Baloo 2" font-weight="800" font-size="22">${pers} personas</text><text x="18" y="${H-16}" fill="#cfe8c8" font-family="Nunito" font-weight="700" font-size="13">Hecho a mano en nuestra amasandería</text>`;
+ g+=`<text x="18" y="30" fill="#ffc928" font-family="Baloo 2" font-weight="800" font-size="22">${pers} personas</text><text x="18" y="${H-16}" fill="#cfe8c8" font-family="Nunito" font-weight="700" font-size="13">Hecho a mano en nuestra panadería artesanal</text>`;
  s.innerHTML=g;
 }
 const ro=new ResizeObserver(dibujar);ro.observe($("#tray"));
