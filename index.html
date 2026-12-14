@@ -73,6 +73,8 @@ input[type=range]{flex:1;accent-color:var(--g);height:30px;min-width:160px}
 .prod:first-of-type{border-top:0}
 .prod b{font-size:17px}.prod small{display:block;color:var(--soft);font-size:14px}
 .tr{font-size:13px;color:var(--soft)}
+.lista{display:table;margin-top:6px;font-size:12px;font-weight:800;color:#0f6e25;background:#e3f5e6;border-radius:999px;padding:3px 10px}
+.lista.ago{color:#8a5a00;background:#fff3d6}
 .step{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .step button{width:44px;height:44px;border:0;background:var(--paper);color:var(--g2);font:800 22px Nunito;cursor:pointer}
 .step span{min-width:68px;text-align:center;font-weight:800;white-space:nowrap}
@@ -126,6 +128,9 @@ section[id]{scroll-margin-top:72px}
 .valor{background:var(--paper);border-radius:16px;padding:18px;border-top:5px solid var(--g)}
 .valor h3{font-size:21px;color:var(--g2)}
 .valor p{margin:8px 0 0;color:var(--soft);font-size:15px}
+.foto{margin:26px 0 0;border-radius:20px;overflow:hidden;background:var(--paper)}
+.foto img{display:block;width:100%;height:clamp(220px,38vw,380px);object-fit:cover}
+.foto figcaption{padding:10px 16px;font-size:14px;color:var(--soft)}
 @media(max-width:640px){.quienes{grid-template-columns:1fr}.anos{max-width:none}}
 img{max-width:100%}
 [hidden]{display:none!important}
@@ -155,6 +160,7 @@ img{max-width:100%}
     </div>
     <div class="anos"><span>casi</span><b>30</b><span>años en el barrio</span></div>
   </div>
+  <figure class="foto"><img src="fotos/dobladas-1.webp" alt="Bandeja de dobladas recién horneadas en la panadería de Pepe Grillo" loading="lazy" width="1200" height="900"><figcaption>Dobladas recién salidas del horno, hechas a mano en nuestra panadería.</figcaption></figure>
   <h2 class="sub">Nuestros valores</h2>
   <div class="valores">
     <div class="valor"><h3>Palabra cumplida</h3><p>Lo que decimos, lo hacemos. Si nos comprometemos con un pedido, una fecha o un precio, cumplimos.</p></div>
@@ -171,7 +177,7 @@ img{max-width:100%}
     <div class="cat"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="30" rx="18" ry="10" fill="#f4a6a0"/><ellipse cx="24" cy="26" rx="18" ry="10" fill="#f7c2bd"/><ellipse cx="24" cy="26" rx="7" ry="4" fill="#fbe3e0"/></svg><h3>Fiambrería</h3><p>Jamón, quesos y cecinas cortados en el momento, a tu gusto.</p></div>
     <div class="cat"><svg viewBox="0 0 48 48"><path d="M12 14h24l-3 28H15z" fill="#c08a3e"/><path d="M12 14h24v6H12z" fill="#8a5a1e"/><circle cx="20" cy="30" r="3" fill="#5b3a12"/><circle cx="28" cy="33" r="3" fill="#5b3a12"/><circle cx="25" cy="26" r="2.5" fill="#5b3a12"/></svg><h3>Mascotas a granel</h3><p>Alimento para perros y gatos por kilo: llevas justo lo que necesitas.</p></div>
     <div class="cat"><svg viewBox="0 0 48 48"><rect x="17" y="6" width="14" height="6" rx="2" fill="#178a2c"/><path d="M15 14h18v28a2 2 0 0 1-2 2H17a2 2 0 0 1-2-2z" fill="#d62828"/><rect x="15" y="22" width="18" height="9" fill="#fff"/></svg><h3>Almacén y bebidas</h3><p>Abarrotes, lácteos, bebidas frías, congelados y lo del día a día.</p></div>
-    <div class="cat"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="36" rx="20" ry="6" fill="#bfc7c1"/><ellipse cx="15" cy="30" rx="6" ry="4.5" fill="#e3a54a"/><ellipse cx="27" cy="30" rx="6" ry="4.5" fill="#e3a54a"/><ellipse cx="21" cy="24" rx="6" ry="4.5" fill="#f0bb62"/><rect x="18" y="22" width="6" height="2" fill="#f6d36b"/></svg><h3>Panadería y cóctel</h3><p>Mini lunch, pan de canapé y roll de canela, hechos por nosotros para tu evento.</p></div>
+    <div class="cat"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="36" rx="20" ry="6" fill="#bfc7c1"/><ellipse cx="15" cy="30" rx="6" ry="4.5" fill="#e3a54a"/><ellipse cx="27" cy="30" rx="6" ry="4.5" fill="#e3a54a"/><ellipse cx="21" cy="24" rx="6" ry="4.5" fill="#f0bb62"/><rect x="18" y="22" width="6" height="2" fill="#f6d36b"/></svg><h3>Panadería y cóctel</h3><p>Pan del día, mini lunch, pan de canapé y roll de canela, hechos por nosotros para tu evento.</p></div>
   </div>
 </div></section>
 
@@ -253,15 +259,17 @@ const num=n=>(Math.round(n*100)/100).toLocaleString("es-CL");
 let pers=30,principal=false;
 PRODS.forEach(p=>p.q=0);
 function precio(p,q){if(q<=0)return 0;const t=p.tr.find(t=>Math.abs(t[0]-q)<1e-4);if(t)return t[1];let b=p.tr[0];p.tr.forEach(t=>{if(t[0]<=q)b=t});return Math.round(q*b[1]/b[0]/100)*100}
-function sugerido(p){const pp=principal?p.pri:p.pic;let q;if(p.kilo){q=Math.ceil(pers*pp/p.porKg*2)/2}else{q=Math.ceil(pers*pp);if(q>=10)q=Math.ceil(q/5)*5}return Math.max(q,p.min)}
+function sugerido(p){const pp=principal?p.pri:p.pic;if(!pp&&!p.kilo)return Math.max(p.min,1);let q;if(p.kilo){q=Math.ceil(pers*pp/p.porKg*2)/2}else{q=Math.ceil(pers*pp);if(q>=10)q=Math.ceil(q/5)*5}return Math.max(q,p.min)}
 function sugerir(){PRODS.forEach(p=>{if(p.on)p.q=sugerido(p)});}
-function paso(p){return p.kilo?0.5:5}
+function paso(p){return p.kilo?0.5:(p.pic||p.pri)?5:(p.min>=12?12:1)}
 function cuantasBeb(){return Math.max(1,Math.ceil(pers*0.4/3))}
 function rProds(){
  $("#prods").innerHTML="<h3>Productos</h3>"+PRODS.map((p,i)=>{const q=p.q;const tr=p.tr.map(t=>(p.kilo?num(t[0])+" kg":t[0])+" = "+plata(t[1])).join(" · ");
-  return `<div class="prod"><div><b>${p.n}</b><small>${p.d}</small><span class="tr">${tr}</span></div>
+  const tag=p.stk?`<span class="lista${p.hay?"":" ago"}">${p.hay?"Listo para llevar · congelado":"Agotado por ahora · pídelo y lo hacemos"}</span>`:"";
+  const pp=principal?p.pri:p.pic;
+  return `<div class="prod"><div><b>${p.n}</b><small>${p.d}</small><span class="tr">${tr}</span>${tag}</div>
   <div class="step"><button type="button" data-i="${i}" data-d="-1" aria-label="Menos">−</button><span>${q?(p.kilo?num(q)+" kg":q):"—"}</span><button type="button" data-i="${i}" data-d="1" aria-label="Más">+</button></div>
-  <div class="pp"><span>${q?(p.kilo?"≈ "+Math.round(q*p.porKg)+" unidades":"alcanza para "+Math.floor(q/(principal?p.pri:p.pic))+" personas"):"No incluido"}</span><b>${q?plata(precio(p,q)):""}</b></div></div>`}).join("");
+  <div class="pp"><span>${q?(p.kilo?"≈ "+Math.round(q*p.porKg)+" unidades":(pp?"alcanza para "+Math.floor(q/pp)+" personas":q+(q===1?" unidad":" unidades"))):"No incluido"}</span><b>${q?plata(precio(p,q)):""}</b></div></div>`}).join("");
 }
 function rBebs(){
  const n=cuantasBeb();
