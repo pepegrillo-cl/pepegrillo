@@ -1,11 +1,16 @@
 // Pepe Grillo: datos de la página (los arma el Ecosistema; no editar a mano)
-window.PG_DATOS={"actualizado":"2026-12-14 16:14",
+window.PG_DATOS={"actualizado":"2026-12-14 20:26",
 "negocio":{"nombre":"Minimarket Pepe Grillo","direccion":"Luis Matte Larraín 1075","whatsapp":"56935347873","abono":20,"anticipacion":24,"horario":[[7,22],[7,22],[7,22],[7,22],[7,22],[11,22],[11,22]]},
 "coctel":[
 {"cod":"MINILUNCH","n":"Mini lunch jamón y queso","d":"Formato cóctel.","kilo":false,"porKg":0,"tr":[[50,10000],[90,16000],[120,21000]],"min":50,"pic":3,"pri":5},
 {"cod":"CANAPEOV","n":"Pan de canapé ovalado","d":"Pancitos para rellenar (≈ 75 por kilo).","kilo":true,"porKg":75,"tr":[[0.5,2300],[1,4500]],"min":0.5,"pic":3.5,"pri":7},
 {"cod":"CANAPERE","n":"Pan de canapé redondo","d":"Para mini sándwich (≈ 48 por kilo).","kilo":true,"porKg":48,"tr":[[0.5,2300],[1,4500]],"min":0.5,"pic":3,"pri":6},
-{"cod":"ROLLCOCTEL","n":"Roll de canela cóctel","d":"Ideal para el postre: 1 a 2 por persona.","kilo":false,"porKg":0,"tr":[[1,300],[25,7500],[50,15000]],"min":25,"pic":1,"pri":2}],
+{"cod":"ROLLCOCTEL","n":"Roll de canela cóctel","d":"Ideal para el postre: 1 a 2 por persona.","kilo":false,"porKg":0,"tr":[[1,300],[25,7500],[50,15000]],"min":25,"pic":1,"pri":2},
+{"cod":"200","n":"Masa pino","d":"Masa para empanada de pino, hecha a mano. Por encargo, desde 12.","kilo":false,"porKg":0,"tr":[[1,200],[12,2400],[24,4800]],"min":12,"pic":0,"pri":0},
+{"cod":"180","n":"Masa frito","d":"Masa para empanada frita, hecha a mano. Por encargo, desde 12.","kilo":false,"porKg":0,"tr":[[1,180],[12,2160],[24,4320]],"min":12,"pic":0,"pri":0},
+{"cod":"160","n":"Masa queso","d":"Masa para empanada de queso, hecha a mano. Por encargo, desde 12.","kilo":false,"porKg":0,"tr":[[1,160],[12,1920],[24,3840]],"min":12,"pic":0,"pri":0},
+{"cod":"S","n":"Sopaipillas pack 12U","d":"Pack de 12 sopaipillas hechas a mano, congeladas.","kilo":false,"porKg":0,"tr":[[1,1700]],"min":0,"pic":0,"pri":0,"stk":true,"hay":true},
+{"cod":"E","n":"Empanaditas de queso pack 12U","d":"Pack de 12 empanaditas de queso hechas a mano, congeladas.","kilo":false,"porKg":0,"tr":[[1,2900]],"min":0,"pic":0,"pri":0,"stk":true,"hay":false}],
 "bebidas":[
 {"cod":"7801620005085","n":"Bilz Zero 3 L","p":1990,"l":3,"c":"r","s":3},
 {"cod":"7801610323236","n":"Coca-Cola 3 L","p":3500,"l":3,"c":"c","s":5},
