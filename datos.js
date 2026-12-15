@@ -1,5 +1,5 @@
 // Pepe Grillo: datos de la página (los arma el Ecosistema; no editar a mano)
-window.PG_DATOS={"actualizado":"2026-12-15 13:30",
+window.PG_DATOS={"actualizado":"2026-12-15 13:31",
 "negocio":{"nombre":"Minimarket Pepe Grillo","direccion":"Luis Matte Larraín 1075","whatsapp":"56935347873","abono":20,"anticipacion":24,"horario":[[7,22],[7,22],[7,22],[7,22],[7,22],[11,22],[11,22]]},
 "coctel":[
 {"cod":"MINILUNCH","n":"Mini lunch jamón y queso","d":"Formato cóctel.","kilo":false,"porKg":0,"tr":[[50,10000],[90,16000],[120,21000]],"min":50,"pic":3,"pri":5,"cat":"COCTEL"},
