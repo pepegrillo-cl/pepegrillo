@@ -11,15 +11,18 @@
 <meta name="theme-color" content="#0c5f20">
 <link rel="icon" href="logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Caveat+Brush&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday shop, cheerful neighbourhood store
+/* 15-12 "más cálida": bolsa de pan (kraft), la pizarra del mesón escrita con tiza.
+   Lo llamativo es el frente del local (pizarra + polaroid); el resto, tranquilo. Tiza (Caveat Brush) solo en la pizarra y notas.
+   VOICE everyday shop, cheerful neighbourhood store
    IDEA the store's own counter: green awning, the grillo mascot, a party tray you fill
    PICTURE a cocktail tray drawn live, filling with the pieces and bottles chosen
    COLOUR grillo green ground bands, deep green ink, sunny yellow accent, white paper
    TYPE Baloo 2 (logo-like rounded lettering) + Nunito
    LAYOUT hero: logo right, name+buttons left; phone: stacked. Cotizador: controls left, tray+summary sticky right; phone: tray on top, sticky total bar */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1a10);--paper:light-dark(#f3f9ef,#13251a);--ink:light-dark(#0f2e17,#e6f3e8);--soft:light-dark(#4c6352,#a8c1ae);--g:light-dark(#178a2c,#3cc35a);--g2:light-dark(#0c5f20,#7fe08f);--gfield:#1f9a35;--y:#ffc928;--line:light-dark(#d6e7d4,#244232);--red:light-dark(#c2410c,#fb923c)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15130f);--paper:light-dark(#f8f2e6,#1f1b14);--ink:light-dark(#2a2a20,#efe9dc);--soft:light-dark(#62604f,#bdb5a3);--g:light-dark(#1b7f31,#4cc766);--g2:light-dark(#0e5a22,#86df96);--gfield:#1f9a35;--y:#ffc928;--line:light-dark(#e6dcc8,#3a3428);--red:light-dark(#c2410c,#fb923c);
+ --kraft:light-dark(#e3cb9c,#3a2f1f);--kraft2:light-dark(#d4b67f,#4a3b26);--pizarra:#25302a;--tiza:#f3efe4;--fibra:light-dark(rgba(120,84,30,.07),rgba(255,230,180,.05))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;margin:0}
@@ -27,30 +30,58 @@ h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;letter-spacing
 a{color:inherit}
 .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1180px;margin:0 auto}
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--g2);color:#fff;display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px,env(safe-area-inset-right,0px)) 10px max(5vw,16px,env(safe-area-inset-left,0px))}
-body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--g2);z-index:10}
-.nav b{font-family:"Baloo 2";font-size:20px;flex:1;white-space:nowrap}
-.nav a{text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}
-.nav .wa{background:var(--y);color:#173d10;padding:8px 14px;border-radius:99px}
-@media(max-width:640px){.nav .lk{display:none}}
-.hero{background:radial-gradient(circle at 78% 50%,#5fd14b 0,#1f9a35 42%,#0f6e25 100%);color:#fff;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center}
-.hero h1{font-size:clamp(40px,6vw,64px);font-weight:800}
+.nav{position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:9;height:150px;display:flex;align-items:flex-start;gap:16px;padding:14px max(5vw,16px,env(safe-area-inset-right,0px)) 0 max(5vw,16px,env(safe-area-inset-left,0px))}
+body{position:relative}
+.hero{padding-top:172px!important}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#0e5a22;z-index:10}
+.nav-fondo{position:absolute;inset:0;width:100%;height:100%;z-index:-1;filter:drop-shadow(0 6px 6px rgba(60,40,10,.18))}
+.nav-fondo .fa{fill:#0e5a22}.nav-fondo .fb{fill:#ffc928}
+.nav .marca{display:flex;align-items:center;gap:12px;flex:1;color:#fff;text-decoration:none;font:800 30px/1 "Baloo 2",Nunito,sans-serif;white-space:nowrap}
+.marca-txt{display:flex;flex-direction:column;line-height:.95}
+.marca-txt small{font:800 18px/1 "Baloo 2",Nunito,sans-serif;color:#ffc928;letter-spacing:.02em;margin-bottom:2px}
+.navlogo{width:auto;height:116px;margin:-4px 0 -16px -10px;align-self:flex-start;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.nav .marca{align-items:flex-start}.marca-txt{margin-top:18px}
+.nav .lk{color:#0e3d18;text-decoration:none;font-weight:800;font-size:15px;white-space:nowrap;margin-top:50px}
+.nav .wa{align-self:center;margin-top:6px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 0 0 5px #fff,0 6px 12px rgba(0,0,0,.25);flex:none}
+.nav .wa svg{width:34px;height:34px}
+@media(max-width:760px){.nav .lk{display:none}}
+@media(max-width:640px){.hero{padding-top:124px!important}.nav{height:108px;padding-top:10px}.navlogo{height:74px;width:auto;margin:-2px 0 -8px -8px}.marca-txt{margin-top:8px}.nav .marca{font-size:19px;gap:6px}.marca-txt small{font-size:12px}.nav .wa{width:48px;height:48px;margin-top:0}.nav .wa svg{width:28px;height:28px}}
+
+.hero{background:repeating-linear-gradient(94deg,transparent 0 5px,var(--fibra) 5px 6px,transparent 6px 17px,var(--fibra) 17px 19px,transparent 19px 31px),linear-gradient(180deg,rgba(255,255,255,.12),transparent 40%),var(--kraft);color:var(--ink);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(38px,5.2vw,62px);font-weight:800;color:var(--g2);max-width:12em}
 .hero p{font-size:18px;max-width:34em;margin:14px 0 22px}
-.estado{display:inline-flex;gap:8px;align-items:center;background:rgba(0,0,0,.22);padding:6px 12px;border-radius:99px;font-weight:700;font-size:15px;margin-bottom:16px}
+.estado{display:inline-flex;gap:8px;align-items:center;background:var(--g2);color:#fff;padding:6px 12px;border-radius:99px;font-weight:700;font-size:15px;margin-bottom:16px}
 .estado i{width:10px;height:10px;border-radius:50%;background:#bdbdbd}.estado.on i{background:var(--y);box-shadow:0 0 0 4px rgba(255,201,40,.3)}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:14px 20px;font:800 17px Nunito,sans-serif;text-decoration:none;cursor:pointer;min-height:48px}
-.btn.y{background:var(--y);color:#173d10}.btn.w{background:#fff;color:#0f5f20}.btn.g{background:var(--g);color:#fff;width:100%}
+.btn.y{background:var(--y);color:#173d10}.btn.w{background:#fff;color:#0f5f20;box-shadow:inset 0 0 0 1px var(--line)}.btn.g{background:var(--g);color:#fff;width:100%}
 .btn:hover{filter:brightness(1.06)}.btn:focus-visible{outline:3px solid var(--y);outline-offset:2px}
-.logo{width:min(100%,360px);justify-self:center;filter:drop-shadow(0 18px 30px rgba(0,0,0,.25))}
-@media(max-width:720px){.hero .wrap{grid-template-columns:1fr}.logo{order:-1;width:190px}.hero h1{text-align:center}.hero p{text-align:center;margin-inline:auto}.btns,.estadow{justify-content:center;display:flex}}
+.frente{position:relative;justify-self:end;width:min(100%,640px);padding:20px 0 0 196px}
+.pepe{position:absolute;left:0;top:70px;height:340px;width:auto;z-index:3;filter:drop-shadow(0 10px 12px rgba(60,40,10,.28))}
+.pizarra{background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.06),transparent 60%),var(--pizarra);color:var(--tiza);border:12px solid #8a5a2b;border-radius:6px;
+ box-shadow:inset 0 0 0 2px rgba(0,0,0,.25),0 14px 26px rgba(60,40,10,.28);padding:20px 22px 34px 26px;font:26px/1.25 "Caveat Brush",cursive;transform:rotate(-1.2deg)}
+.pizarra h3{font:inherit;font-size:34px;color:var(--y);margin:0 0 8px;letter-spacing:0}
+.pizarra ul{list-style:none;margin:0;padding:0}
+.pizarra li{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.pizarra li b{font-weight:400;color:var(--y);white-space:nowrap}
+.pizarra .pie{display:block;font-size:20px;opacity:.8;margin-top:10px}
+.polaroid{position:relative;margin:-18px -8px 0 auto;width:46%;background:#fff;padding:9px 9px 6px;transform:rotate(4deg);box-shadow:0 10px 18px rgba(60,40,10,.28);z-index:2}
+.polaroid::before{content:"";position:absolute;top:-12px;left:50%;width:78px;height:24px;margin-left:-39px;background:rgba(255,236,170,.75);transform:rotate(3deg)}
+.polaroid img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.polaroid figcaption{font:21px/1.2 "Caveat Brush",cursive;color:#3a3a30;text-align:center;padding-top:5px}
+@media(max-width:720px){.hero .wrap{grid-template-columns:1fr}.frente{width:100%;max-width:420px;padding:6px 0 0}.pepe{top:auto;bottom:-6px;left:-4px;height:230px}.pizarra{font-size:22px;padding-left:20px}.polaroid{margin:-14px 0 0 auto;width:58%}.hero h1{font-size:34px}.hero h1{text-align:center}.hero p{text-align:center;margin-inline:auto}.btns,.estadow{justify-content:center;display:flex}}
 .cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
-.cat{background:var(--paper);border-radius:16px;padding:18px}
-.cat svg{width:44px;height:44px;display:block;margin-bottom:8px}
-.cat h3{font-size:22px}.cat p{margin:6px 0 0;color:var(--soft);font-size:15px}
+.cats{gap:22px 18px;margin-top:34px;filter:drop-shadow(0 6px 6px rgba(60,40,10,.18))}
+.cat{position:relative;background:repeating-linear-gradient(94deg,transparent 0 6px,var(--fibra) 6px 7px,transparent 7px 19px),var(--kraft);color:#3a2c14;padding:34px 18px 18px;
+ clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%,0 18px);transform:rotate(var(--r,-1.5deg))}
+.cat:nth-child(2){--r:1.2deg}.cat:nth-child(3){--r:-.6deg}.cat:nth-child(4){--r:1.8deg}
+.cat::before{content:"";position:absolute;top:12px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--bg);box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+.cat h3{font:30px/1.05 "Caveat Brush",cursive;color:#1e4d1f;letter-spacing:0}.cat p{margin:6px 0 0;color:#4b3d22;font-size:15px}
 @media(max-width:900px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sec h2{font-size:clamp(32px,4.4vw,46px);color:var(--g2)}
+.sec h2::after{content:"";display:block;width:118px;height:12px;margin-top:4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 118 12'%3E%3Cpath d='M3 8c20-5 44-6 62-4s32 2 50-2' fill='none' stroke='%23ffc928' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat}
+.sec h2.sub::after{display:none}
 .lead{color:var(--soft);font-size:17px;margin:8px 0 0;max-width:46em}
 .coctel{background:var(--paper)}
 .pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
@@ -117,6 +148,16 @@ tr.hoy td{color:var(--g);font-weight:800}
 .mapa{border-radius:18px;background:var(--paper);padding:18px}
 .mapa svg{width:100%;height:170px;display:block}
 .dato{font-size:18px;margin:4px 0}
+.tiza{display:inline-block;margin-top:18px;background:var(--pizarra);color:var(--tiza);font:24px/1.2 "Caveat Brush",cursive;padding:12px 18px;border-radius:6px;border:6px solid #8a5a2b;transform:rotate(-1.5deg)}
+.tiza b{font-weight:400;color:var(--y)}
+.conpepe{display:grid;grid-template-columns:minmax(0,760px) auto;gap:28px;align-items:end;justify-content:start}
+.pepe-lado{height:300px;width:auto;filter:drop-shadow(0 10px 10px rgba(60,40,10,.2))}
+.coctel .wrap{position:relative}
+.pepe-coctel{position:absolute;right:0;top:-18px;height:240px;width:auto;filter:drop-shadow(0 10px 10px rgba(60,40,10,.2))}
+.coctel .lead{max-width:min(46em,calc(100% - 230px))}
+@media(min-width:761px){.coctel .pasos{margin-right:210px}}
+.pepe-indica{display:block;height:210px;width:auto;margin-top:14px;filter:drop-shadow(0 8px 8px rgba(60,40,10,.2))}
+@media(max-width:760px){.conpepe{grid-template-columns:1fr}.pepe-lado{height:200px;justify-self:center}.pepe-coctel{position:static;display:block;height:170px;margin:12px auto 0}.coctel .lead{max-width:none}.pepe-indica{height:170px;margin-inline:auto}}
 footer{background:var(--g2);color:#e7f6e9;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 .muestra{font-size:13px;color:var(--soft);text-align:center;margin:0;padding:8px 16px;background:var(--paper)}
@@ -124,18 +165,22 @@ section[id]{scroll-margin-top:72px}
 .nosotros{background:var(--bg)}
 .quienes{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
 .quienes .lead{margin-top:12px}
-.anos{background:var(--g2);color:#fff;border-radius:20px;padding:22px 26px;text-align:center;max-width:220px}
-.anos b{display:block;font:800 64px/1 "Baloo 2",Nunito,sans-serif;color:var(--y)}
-.anos span{font-weight:700;font-size:15px}
+.anos{width:190px;height:190px;border-radius:50%;border:4px solid var(--g);box-shadow:inset 0 0 0 6px var(--bg),inset 0 0 0 8px var(--g);color:var(--g2);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(-8deg);justify-self:center}
+.anos b{display:block;font:800 64px/.95 "Baloo 2",Nunito,sans-serif;color:var(--g)}
+.anos span{font-weight:800;font-size:14px;max-width:120px;line-height:1.15}
 .sec h2.sub{margin-top:34px;font-size:clamp(26px,3.4vw,36px)}
-.valores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:16px}
-.valor{background:var(--paper);border-radius:16px;padding:18px;border-top:5px solid var(--g)}
-.valor h3{font-size:21px;color:var(--g2)}
-.valor p{margin:8px 0 0;color:var(--soft);font-size:15px}
+.valores{margin-top:18px;max-width:760px;background:repeating-linear-gradient(94deg,transparent 0 6px,var(--fibra) 6px 7px,transparent 7px 19px),var(--kraft);color:#3a2c14;
+ padding:26px clamp(18px,4vw,40px);transform:rotate(-.6deg);filter:drop-shadow(0 8px 10px rgba(60,40,10,.18))}
+.valor{display:grid;grid-template-columns:30px 1fr;column-gap:10px;padding:10px 0;border-bottom:1px dashed rgba(90,60,20,.3)}
+.valor:last-child{border-bottom:0}
+.valor::before{content:"";grid-row:1/3;width:26px;height:22px;margin-top:4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 22'%3E%3Cpath d='M3 12c3 2 5 5 7 7 4-7 8-12 14-17' fill='none' stroke='%231b7f31' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat}
+.valor h3{font:28px/1.1 "Caveat Brush",cursive;color:#1e4d1f;letter-spacing:0}
+.valor p{margin:2px 0 0;color:#4b3d22;font-size:15.5px}
 .foto{margin:26px 0 0;border-radius:20px;overflow:hidden;background:var(--paper)}
 .foto img{display:block;width:100%;height:clamp(220px,38vw,380px);object-fit:cover}
 .foto figcaption{padding:10px 16px;font-size:14px;color:var(--soft)}
-@media(max-width:640px){.quienes{grid-template-columns:1fr}.anos{max-width:none}}
+@media(max-width:640px){.quienes{grid-template-columns:1fr}}
 img{max-width:100%}
 [hidden]{display:none!important}
 </style>
@@ -143,16 +188,28 @@ img{max-width:100%}
 </head>
 <body>
 
-<nav class="nav"><b>Pepe Grillo</b><a class="lk" href="#nosotros">Nosotros</a><a class="lk" href="#coctel">Cóctel</a><a class="lk" href="#donde">Horario y ubicación</a><a class="wa" id="navWa" href="#">WhatsApp</a></nav>
+<nav class="nav"><svg class="nav-fondo" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true"><path class="fb" d="M0 0H1000V150C800 150 460 140 0 140Z"/><path class="fa" d="M0 0H700C560 70 300 118 0 128Z"/></svg><a class="marca" href="#"><img class="navlogo" src="fotos/pepe-asoma.webp" alt="" width="697" height="700"><span class="marca-txt"><small>Minimarket</small>Pepe Grillo</span></a><a class="lk" href="#nosotros">Nosotros</a><a class="lk" href="#coctel">Cóctel</a><a class="lk" href="#donde">Horario y ubicación</a><a class="wa" id="navWa" href="#" aria-label="Escríbenos por WhatsApp" title="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3.2C9 3.2 3.3 8.9 3.3 15.9c0 2.3.6 4.5 1.8 6.4L3.2 28.8l6.7-1.8c1.8 1 3.9 1.5 6.1 1.5 7 0 12.7-5.7 12.7-12.7S23 3.2 16 3.2zm0 23c-2 0-3.8-.5-5.4-1.5l-.4-.2-4 1 1.1-3.9-.3-.4a10.2 10.2 0 1 1 9 5z"/><path fill="#fff" d="M21.6 18.4c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-.9 1.2-.3.2-.6.1a8.4 8.4 0 0 1-4.2-3.7c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1.1 1-1.1 2.5 1.1 2.9 1.2 3.1 2.2 3.3 5.3 4.6c2 .8 2.7.9 3.7.8.6-.1 1.8-.7 2-1.4s.3-1.3.2-1.4-.3-.2-.7-.4z"/></svg></a></nav>
 
 <header class="band hero"><div class="wrap">
   <div>
     <div class="estadow"><span class="estado" id="estado"><i></i><span>…</span></span></div>
-    <h1>Minimarket Pepe Grillo</h1>
-    <p>Tu almacén de barrio en <span class="dir">Luis Matte Larraín 1075</span>. Fiambrería al corte, alimento de mascotas a granel, bebidas y abarrotes, y nuestra panadería artesanal, con cóctel hecho a mano para tus celebraciones.</p>
+    <h1>Pan amasado todos los días, a la vuelta de tu casa</h1>
+    <p>Somos el almacén de la esquina, en <span class="dir">Luis Matte Larraín 1075</span>. Fiambre al corte, comida de mascota a granel y cóctel hecho por nosotros.</p>
     <div class="btns"><a class="btn y" href="#coctel">Arma tu cóctel</a><a class="btn w" id="heroWa" href="#">Escríbenos</a></div>
   </div>
-  <img class="logo" alt="Pepe Grillo, la mascota del minimarket" src="logo.webp">
+  <div class="frente">
+    <img class="pepe" alt="Pepe Grillo, la mascota del minimarket, señalando la pizarra" src="fotos/pepe-senala.webp" width="416" height="700">
+    <div class="pizarra" role="note" aria-label="Pizarra del mesón">
+      <h3>Hoy tenemos</h3>
+      <ul id="pizarra">
+        <li><span>Pan amasado y dobladas</span><b>del día</b></li>
+        <li><span>Fiambre al corte</span><b>a tu gusto</b></li>
+        <li><span>Comida de mascota</span><b>a granel</b></li>
+      </ul>
+      <span class="pie">Pregunta por lo que no ves</span>
+    </div>
+    <figure class="polaroid"><img src="fotos/dobladas-1.webp" alt="Bandeja de dobladas recién horneadas en la panadería de Pepe Grillo" width="1200" height="900"><figcaption>Dobladas recién salidas del horno</figcaption></figure>
+  </div>
 </div></header>
 
 <section class="band sec nosotros" id="nosotros"><div class="wrap">
@@ -164,28 +221,28 @@ img{max-width:100%}
     </div>
     <div class="anos"><span>casi</span><b>30</b><span>años en el barrio</span></div>
   </div>
-  <figure class="foto"><img src="fotos/dobladas-1.webp" alt="Bandeja de dobladas recién horneadas en la panadería de Pepe Grillo" loading="lazy" width="1200" height="900"><figcaption>Dobladas recién salidas del horno, hechas a mano en nuestra panadería.</figcaption></figure>
   <h2 class="sub">Nuestros valores</h2>
-  <div class="valores">
+  <div class="conpepe"><div class="valores">
     <div class="valor"><h3>Palabra cumplida</h3><p>Lo que decimos, lo hacemos. Si nos comprometemos con un pedido, una fecha o un precio, cumplimos.</p></div>
     <div class="valor"><h3>Calidez familiar</h3><p>Somos un negocio de familia y así atendemos: con cercanía, con respeto y con tiempo para cada cliente. Queremos que cada persona que entre se sienta parte de Pepe Grillo.</p></div>
     <div class="valor"><h3>Hecho por nosotros</h3><p>En nuestra panadería preparamos a mano lo que llevas a tu mesa, con recetas de familia que hemos ido perfeccionando con el tiempo.</p></div>
     <div class="valor"><h3>Tradición que sigue viva</h3><p>Honramos casi tres décadas de historia de este almacén y las seguimos construyendo día a día junto a nuestros vecinos.</p></div>
     <div class="valor"><h3>Compromiso con nuestra comunidad</h3><p>Trabajamos con honestidad y responsabilidad, como buenos ciudadanos que aportan a su barrio y a la sociedad.</p></div>
-  </div>
+  </div><img class="pepe-lado" src="fotos/pepe-saco.webp" alt="" loading="lazy" width="399" height="631"></div>
 </div></section>
 
 <section class="band sec"><div class="wrap">
   <h2>Lo que encuentras</h2>
   <div class="cats">
-    <div class="cat"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="30" rx="18" ry="10" fill="#f4a6a0"/><ellipse cx="24" cy="26" rx="18" ry="10" fill="#f7c2bd"/><ellipse cx="24" cy="26" rx="7" ry="4" fill="#fbe3e0"/></svg><h3>Fiambrería</h3><p>Jamón, quesos y cecinas cortados en el momento, a tu gusto.</p></div>
-    <div class="cat"><svg viewBox="0 0 48 48"><path d="M12 14h24l-3 28H15z" fill="#c08a3e"/><path d="M12 14h24v6H12z" fill="#8a5a1e"/><circle cx="20" cy="30" r="3" fill="#5b3a12"/><circle cx="28" cy="33" r="3" fill="#5b3a12"/><circle cx="25" cy="26" r="2.5" fill="#5b3a12"/></svg><h3>Mascotas a granel</h3><p>Alimento para perros y gatos por kilo: llevas justo lo que necesitas.</p></div>
-    <div class="cat"><svg viewBox="0 0 48 48"><rect x="17" y="6" width="14" height="6" rx="2" fill="#178a2c"/><path d="M15 14h18v28a2 2 0 0 1-2 2H17a2 2 0 0 1-2-2z" fill="#d62828"/><rect x="15" y="22" width="18" height="9" fill="#fff"/></svg><h3>Almacén y bebidas</h3><p>Abarrotes, lácteos, bebidas frías, congelados y lo del día a día.</p></div>
-    <div class="cat"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="36" rx="20" ry="6" fill="#bfc7c1"/><ellipse cx="15" cy="30" rx="6" ry="4.5" fill="#e3a54a"/><ellipse cx="27" cy="30" rx="6" ry="4.5" fill="#e3a54a"/><ellipse cx="21" cy="24" rx="6" ry="4.5" fill="#f0bb62"/><rect x="18" y="22" width="6" height="2" fill="#f6d36b"/></svg><h3>Panadería y cóctel</h3><p>Pan del día, masas de empanada, sopaipillas, mini lunch, pan de canapé y roll de canela, hechos por nosotros para tu evento.</p></div>
+    <div class="cat"><h3>Fiambrería</h3><p>Jamón, quesos y cecinas cortados en el momento, a tu gusto.</p></div>
+    <div class="cat"><h3>Mascotas a granel</h3><p>Alimento para perros y gatos por kilo: llevas justo lo que necesitas.</p></div>
+    <div class="cat"><h3>Almacén y bebidas</h3><p>Abarrotes, lácteos, bebidas frías, congelados y lo del día a día.</p></div>
+    <div class="cat"><h3>Panadería y cóctel</h3><p>Pan del día, masas de empanada, sopaipillas, mini lunch, pan de canapé y roll de canela, hechos por nosotros para tu evento.</p></div>
   </div>
 </div></section>
 
 <section class="band sec coctel" id="coctel"><div class="wrap">
+  <img class="pepe-coctel" src="fotos/pepe-coctel.webp" alt="" loading="lazy" width="475" height="624">
   <h2>Arma tu cóctel</h2>
   <p class="lead">Todo lo hacemos nosotros, a mano, en la panadería artesanal de Pepe Grillo: amasamos, rellenamos y horneamos tu pedido. Dinos cuántas personas son, ajusta las cantidades y envíanos el pedido por WhatsApp.</p>
   <div class="pasos">
@@ -233,6 +290,8 @@ img{max-width:100%}
   <div>
     <h2>Horario</h2>
     <table id="horario"></table>
+    <p class="tiza">¿Primera vez? Pregunta por las <b>dobladas</b>.</p>
+    <img class="pepe-indica" src="fotos/pepe-indica.webp" alt="" loading="lazy" width="568" height="631">
   </div>
   <div>
     <h2>Dónde estamos</h2>
@@ -240,6 +299,7 @@ img{max-width:100%}
       <svg viewBox="0 0 400 170" aria-hidden="true"><rect width="400" height="170" fill="#e4efdf"/><path d="M0 110h400M150 0v170M300 0v170" stroke="#fff" stroke-width="18"/><path d="M0 40h400" stroke="#fff" stroke-width="10"/><g transform="translate(150 110)"><path d="M0-6c-16 0-26-12-26-26a26 26 0 0 1 52 0c0 14-10 26-26 26z" fill="#178a2c" transform="translate(0 -6)"/><circle cy="-38" r="9" fill="#ffc928"/></g></svg>
       <p class="dato"><b><span class="dir">Luis Matte Larraín 1075</span></b></p>
       <p class="dato" id="waTxt">WhatsApp: +56 9 5747 6909</p>
+      <p class="dato">Te esperamos en el mesón, a pasos de tu casa.</p>
       <div class="btns" style="margin-top:12px"><a class="btn y" href="https://www.google.com/maps/search/?api=1&query=Luis+Matte+Larra%C3%ADn+1075" target="_blank" rel="noopener">Cómo llegar</a><a class="btn w" id="dondeWa" href="#" style="border:1px solid var(--line)">Escribir</a></div>
     </div>
   </div>
@@ -257,9 +317,9 @@ const WA=NEG.whatsapp, ABONO=NEG.abono/100, ANT=NEG.anticipacion||24;
 const TODOS=(D?D.coctel:[]);
 const PRODS=TODOS.filter(p=>(p.cat||"COCTEL")==="COCTEL").map(p=>Object.assign({},p,{on:false}));   // la página ya no es solo cóctel: parte vacía
 const OTROS=TODOS.filter(p=>(p.cat||"COCTEL")!=="COCTEL").map(p=>Object.assign({},p,{q:0}));
-const CATS=[["MASAS","masas","Masas y congelados","Hechas a mano en nuestra panadería. Lo congelado está listo para llevar; las masas se hacen por encargo."],["PIZZAS","pizzas","Pizzas","Pizzas familiares hechas en el local."],["ALMUERZOS","almuerzos","Almuerzos","Almuerzos caseros por encargo."]];
+const CATS=[["MASAS","masas","Masas y congelados","Hechas a mano en nuestra panadería. Lo congelado está listo para llevar; las masas se hacen por encargo.","pepe-masa.webp"],["PIZZAS","pizzas","Pizzas","Pizzas familiares hechas en el local.",""],["ALMUERZOS","almuerzos","Almuerzos","Almuerzos caseros por encargo.",""]];
 CATS.slice().reverse().forEach(c=>{if(!OTROS.some(p=>p.cat===c[0]))return;
- document.getElementById("coctel").insertAdjacentHTML("beforebegin",`<section class="band sec encargo" id="${c[1]}"><div class="wrap"><h2>${c[2]}</h2><p class="lead">${c[3]}</p><div class="panel" data-cat="${c[0]}"></div><div class="irped"><span>Tu pedido: <b class="otTot">$0</b></span><a class="btn g" href="#form">Continuar con tu pedido</a></div></div></section>`);
+ document.getElementById("coctel").insertAdjacentHTML("beforebegin",`<section class="band sec encargo" id="${c[1]}"><div class="wrap"><h2>${c[2]}</h2><p class="lead">${c[3]}</p><div class="conpepe"><div><div class="panel" data-cat="${c[0]}"></div><div class="irped"><span>Tu pedido: <b class="otTot">$0</b></span><a class="btn g" href="#form">Continuar con tu pedido</a></div></div>${c[4]?`<img class="pepe-lado" src="fotos/${c[4]}" alt="" loading="lazy">`:""}</div></div></section>`);
  const n=document.querySelector('.nav a[href="#coctel"]');if(n)n.insertAdjacentHTML("beforebegin",`<a class="lk" href="#${c[1]}">${c[2].split(" ")[0]}</a>`)});
 const BEBS=(D?D.bebidas:[]).map(b=>Object.assign({},b,{q:0}));
 const COL={c:"#3b1d12",k:"#2b2b2b",o:"#f28c28",y:"#ffd23f",r:"#b7473a",g:"#7cc96b",w:"#9ad4f0"};
@@ -288,6 +348,10 @@ function tarjeta(p,attr){const q=p.q;const tr=p.tr.map(t=>(p.kilo?num(t[0])+" kg
   <div class="pp"><span>${q?(p.kilo?num(q)+" kg":q+(q===1?" unidad":" unidades")):"No incluido"}</span><b>${q?plata(precio(p,q)):""}</b></div></div>`}
 function rOtros(){document.querySelectorAll(".encargo .panel[data-cat]").forEach(el=>{const c=el.dataset.cat;
  el.innerHTML=OTROS.map((p,i)=>p.cat===c?tarjeta(p,`data-o="${i}"`):"").join("")})}
+function rPizarra(){const ul=document.getElementById("pizarra");if(!ul)return;
+ const extra=OTROS.filter(p=>p.stk&&p.hay).slice(0,2).map(p=>`<li><span>${p.n.replace(/ pack 12U$/i,"")}</span><b>${plata(p.tr[0]?p.tr[0][1]:0)}</b></li>`);
+ if(OTROS.some(p=>!p.stk))extra.push(`<li><span>Masas de empanada</span><b>por encargo</b></li>`);
+ ul.insertAdjacentHTML("beforeend",extra.join(""))}
 function rBebs(){
  const n=cuantasBeb();
  if(!BEBS.length){$("#sugBeb").innerHTML="<span>Pregúntanos por bebidas al confirmar tu pedido.</span>";$("#bebs").innerHTML="";return}
@@ -359,7 +423,7 @@ $("#pctAb").textContent=NEG.abono;
 document.querySelectorAll(".dir").forEach(x=>x.textContent=NEG.direccion);const mp=document.querySelector('a[href^="https://www.google.com/maps"]');if(mp)mp.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(NEG.direccion);
 const w=String(WA);$("#waTxt").textContent="WhatsApp: +"+w.slice(0,2)+" "+w.slice(2,3)+" "+w.slice(3,7)+" "+w.slice(7);
 if(D&&D.actualizado)$("#act").textContent="Precios actualizados el "+D.actualizado.slice(8,10)+"-"+D.actualizado.slice(5,7)+"-"+D.actualizado.slice(0,4)+".";
-sugerir();todo();
+sugerir();todo();rPizarra();
 }
 </script>
 </body>
