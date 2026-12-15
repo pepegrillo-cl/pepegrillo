@@ -1,5 +1,5 @@
 // Pepe Grillo: datos de la página (los arma el Ecosistema; no editar a mano)
-window.PG_DATOS={"actualizado":"2026-12-15 08:00",
+window.PG_DATOS={"actualizado":"2026-12-15 13:30",
 "negocio":{"nombre":"Minimarket Pepe Grillo","direccion":"Luis Matte Larraín 1075","whatsapp":"56935347873","abono":20,"anticipacion":24,"horario":[[7,22],[7,22],[7,22],[7,22],[7,22],[11,22],[11,22]]},
 "coctel":[
 {"cod":"MINILUNCH","n":"Mini lunch jamón y queso","d":"Formato cóctel.","kilo":false,"porKg":0,"tr":[[50,10000],[90,16000],[120,21000]],"min":50,"pic":3,"pri":5,"cat":"COCTEL"},
@@ -28,5 +28,5 @@ window.PG_DATOS={"actualizado":"2026-12-15 08:00",
 {"cod":"7801620008796","n":"Watts mango 0 azúcar 1,5 L","p":2200,"l":1.5,"c":"o","s":5},
 {"cod":"7801620011604","n":"Watts naranja 1,5 L","p":2200,"l":1.5,"c":"o","s":1},
 {"cod":"7801620010850","n":"Watts naranja manzana 1,5 L","p":2200,"l":1.5,"c":"o","s":3},
-{"cod":"7801620004132","n":"Watts naranja plátano 1,5 L","p":2200,"l":1.5,"c":"o","s":10},
+{"cod":"7801620004132","n":"Watts naranja plátano 1,5 L","p":2200,"l":1.5,"c":"o","s":9},
 {"cod":"7801620011635","n":"Watts piña 1,5 L","p":2200,"l":1.5,"c":"y","s":4}]};
