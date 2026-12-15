@@ -1,5 +1,5 @@
 // Pepe Grillo: datos de la página (los arma el Ecosistema; no editar a mano)
-window.PG_DATOS={"actualizado":"2026-12-14 21:45",
+window.PG_DATOS={"actualizado":"2026-12-15 08:00",
 "negocio":{"nombre":"Minimarket Pepe Grillo","direccion":"Luis Matte Larraín 1075","whatsapp":"56935347873","abono":20,"anticipacion":24,"horario":[[7,22],[7,22],[7,22],[7,22],[7,22],[11,22],[11,22]]},
 "coctel":[
 {"cod":"MINILUNCH","n":"Mini lunch jamón y queso","d":"Formato cóctel.","kilo":false,"porKg":0,"tr":[[50,10000],[90,16000],[120,21000]],"min":50,"pic":3,"pri":5,"cat":"COCTEL"},
@@ -19,7 +19,7 @@ window.PG_DATOS={"actualizado":"2026-12-14 21:45",
 {"cod":"7801620006600","n":"Cachantun Mas citrus 1,5 L","p":1700,"l":1.5,"c":"w","s":6},
 {"cod":"7801620006631","n":"Cachantun Mas granada 1,5 L","p":1700,"l":1.5,"c":"r","s":4},
 {"cod":"7801620006624","n":"Cachantun Mas manzana 1,5 L","p":1700,"l":1.5,"c":"w","s":6},
-{"cod":"7801620006655","n":"Cachantun Mas pera 1,5 L","p":1700,"l":1.5,"c":"w","s":5},
+{"cod":"7801620006655","n":"Cachantun Mas pera 1,5 L","p":1700,"l":1.5,"c":"w","s":4},
 {"cod":"7801620852962","n":"Cachantun sin gas 1,5 L","p":1350,"l":1.5,"c":"w","s":9},
 {"cod":"7802820021950","n":"Vital sin gas 1,5 L","p":1200,"l":1.5,"c":"w","s":5},
 {"cod":"7801620003500","n":"Watts arándano 1,5 L","p":2200,"l":1.5,"c":"r","s":1},
