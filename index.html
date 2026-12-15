@@ -75,6 +75,10 @@ input[type=range]{flex:1;accent-color:var(--g);height:30px;min-width:160px}
 .tr{font-size:13px;color:var(--soft)}
 .lista{display:table;margin-top:6px;font-size:12px;font-weight:800;color:#0f6e25;background:#e3f5e6;border-radius:999px;padding:3px 10px}
 .lista.ago{color:#8a5a00;background:#fff3d6}
+.encargo .panel{max-width:760px;margin-top:16px}
+.irped .btn{width:auto;flex:0 0 auto}
+.irped{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px}
+.irped b{font:800 22px "Baloo 2",Nunito,sans-serif;color:var(--g2)}
 .step{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .step button{width:44px;height:44px;border:0;background:var(--paper);color:var(--g2);font:800 22px Nunito;cursor:pointer}
 .step span{min-width:68px;text-align:center;font-weight:800;white-space:nowrap}
@@ -177,7 +181,7 @@ img{max-width:100%}
     <div class="cat"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="30" rx="18" ry="10" fill="#f4a6a0"/><ellipse cx="24" cy="26" rx="18" ry="10" fill="#f7c2bd"/><ellipse cx="24" cy="26" rx="7" ry="4" fill="#fbe3e0"/></svg><h3>Fiambrería</h3><p>Jamón, quesos y cecinas cortados en el momento, a tu gusto.</p></div>
     <div class="cat"><svg viewBox="0 0 48 48"><path d="M12 14h24l-3 28H15z" fill="#c08a3e"/><path d="M12 14h24v6H12z" fill="#8a5a1e"/><circle cx="20" cy="30" r="3" fill="#5b3a12"/><circle cx="28" cy="33" r="3" fill="#5b3a12"/><circle cx="25" cy="26" r="2.5" fill="#5b3a12"/></svg><h3>Mascotas a granel</h3><p>Alimento para perros y gatos por kilo: llevas justo lo que necesitas.</p></div>
     <div class="cat"><svg viewBox="0 0 48 48"><rect x="17" y="6" width="14" height="6" rx="2" fill="#178a2c"/><path d="M15 14h18v28a2 2 0 0 1-2 2H17a2 2 0 0 1-2-2z" fill="#d62828"/><rect x="15" y="22" width="18" height="9" fill="#fff"/></svg><h3>Almacén y bebidas</h3><p>Abarrotes, lácteos, bebidas frías, congelados y lo del día a día.</p></div>
-    <div class="cat"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="36" rx="20" ry="6" fill="#bfc7c1"/><ellipse cx="15" cy="30" rx="6" ry="4.5" fill="#e3a54a"/><ellipse cx="27" cy="30" rx="6" ry="4.5" fill="#e3a54a"/><ellipse cx="21" cy="24" rx="6" ry="4.5" fill="#f0bb62"/><rect x="18" y="22" width="6" height="2" fill="#f6d36b"/></svg><h3>Panadería y cóctel</h3><p>Pan del día, mini lunch, pan de canapé y roll de canela, hechos por nosotros para tu evento.</p></div>
+    <div class="cat"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="36" rx="20" ry="6" fill="#bfc7c1"/><ellipse cx="15" cy="30" rx="6" ry="4.5" fill="#e3a54a"/><ellipse cx="27" cy="30" rx="6" ry="4.5" fill="#e3a54a"/><ellipse cx="21" cy="24" rx="6" ry="4.5" fill="#f0bb62"/><rect x="18" y="22" width="6" height="2" fill="#f6d36b"/></svg><h3>Panadería y cóctel</h3><p>Pan del día, masas de empanada, sopaipillas, mini lunch, pan de canapé y roll de canela, hechos por nosotros para tu evento.</p></div>
   </div>
 </div></section>
 
@@ -250,7 +254,13 @@ const D=window.PG_DATOS||null;
 if(!D){document.getElementById("coctel").insertAdjacentHTML("afterbegin",'<p class="err" style="text-align:center">No pudimos cargar los productos. Escríbenos por WhatsApp.</p>')}
 const NEG=D?D.negocio:{whatsapp:"56957476909",direccion:"Luis Matte Larraín 1075",abono:20,anticipacion:24,horario:[[7,22],[7,22],[7,22],[7,22],[7,22],[11,22],[11,22]]};
 const WA=NEG.whatsapp, ABONO=NEG.abono/100, ANT=NEG.anticipacion||24;
-const PRODS=(D?D.coctel:[]).map((p,i)=>Object.assign({},p,{on:i===0}));
+const TODOS=(D?D.coctel:[]);
+const PRODS=TODOS.filter(p=>(p.cat||"COCTEL")==="COCTEL").map(p=>Object.assign({},p,{on:false}));   // la página ya no es solo cóctel: parte vacía
+const OTROS=TODOS.filter(p=>(p.cat||"COCTEL")!=="COCTEL").map(p=>Object.assign({},p,{q:0}));
+const CATS=[["MASAS","masas","Masas y congelados","Hechas a mano en nuestra panadería. Lo congelado está listo para llevar; las masas se hacen por encargo."],["PIZZAS","pizzas","Pizzas","Pizzas familiares hechas en el local."],["ALMUERZOS","almuerzos","Almuerzos","Almuerzos caseros por encargo."]];
+CATS.slice().reverse().forEach(c=>{if(!OTROS.some(p=>p.cat===c[0]))return;
+ document.getElementById("coctel").insertAdjacentHTML("beforebegin",`<section class="band sec encargo" id="${c[1]}"><div class="wrap"><h2>${c[2]}</h2><p class="lead">${c[3]}</p><div class="panel" data-cat="${c[0]}"></div><div class="irped"><span>Tu pedido: <b class="otTot">$0</b></span><a class="btn g" href="#form">Continuar con tu pedido</a></div></div></section>`);
+ const n=document.querySelector('.nav a[href="#coctel"]');if(n)n.insertAdjacentHTML("beforebegin",`<a class="lk" href="#${c[1]}">${c[2].split(" ")[0]}</a>`)});
 const BEBS=(D?D.bebidas:[]).map(b=>Object.assign({},b,{q:0}));
 const COL={c:"#3b1d12",k:"#2b2b2b",o:"#f28c28",y:"#ffd23f",r:"#b7473a",g:"#7cc96b",w:"#9ad4f0"};
 const $=s=>document.querySelector(s);
@@ -271,22 +281,29 @@ function rProds(){
   <div class="step"><button type="button" data-i="${i}" data-d="-1" aria-label="Menos">−</button><span>${q?(p.kilo?num(q)+" kg":q):"—"}</span><button type="button" data-i="${i}" data-d="1" aria-label="Más">+</button></div>
   <div class="pp"><span>${q?(p.kilo?"≈ "+Math.round(q*p.porKg)+" unidades":(pp?"alcanza para "+Math.floor(q/pp)+" personas":q+(q===1?" unidad":" unidades"))):"No incluido"}</span><b>${q?plata(precio(p,q)):""}</b></div></div>`}).join("");
 }
+function tarjeta(p,attr){const q=p.q;const tr=p.tr.map(t=>(p.kilo?num(t[0])+" kg":t[0])+" = "+plata(t[1])).join(" · ");
+ const tag=p.stk?`<span class="lista${p.hay?"":" ago"}">${p.hay?"Listo para llevar · congelado":"Agotado por ahora · pídelo y lo hacemos"}</span>`:`<span class="lista ago">Por encargo${p.min>1?" · desde "+p.min:""}</span>`;
+ return `<div class="prod"><div><b>${p.n}</b><small>${p.d}</small><span class="tr">${tr}</span>${tag}</div>
+  <div class="step"><button type="button" ${attr} data-d="-1" aria-label="Menos">−</button><span>${q?(p.kilo?num(q)+" kg":q):"—"}</span><button type="button" ${attr} data-d="1" aria-label="Más">+</button></div>
+  <div class="pp"><span>${q?(p.kilo?num(q)+" kg":q+(q===1?" unidad":" unidades")):"No incluido"}</span><b>${q?plata(precio(p,q)):""}</b></div></div>`}
+function rOtros(){document.querySelectorAll(".encargo .panel[data-cat]").forEach(el=>{const c=el.dataset.cat;
+ el.innerHTML=OTROS.map((p,i)=>p.cat===c?tarjeta(p,`data-o="${i}"`):"").join("")})}
 function rBebs(){
  const n=cuantasBeb();
  if(!BEBS.length){$("#sugBeb").innerHTML="<span>Pregúntanos por bebidas al confirmar tu pedido.</span>";$("#bebs").innerHTML="";return}
  $("#sugBeb").innerHTML=`<span>Para ${pers} personas sugerimos unos <b>${num(pers*0.4)} litros</b>: ${n} bebidas de 3 L.</span><button type="button" id="ponBeb">Agregar sugerencia</button>`;
  $("#bebs").innerHTML=BEBS.map((b,i)=>`<div class="bb"><div><b>${b.n}</b>${plata(b.p)}</div><div class="step"><button type="button" data-b="${i}" data-d="-1" aria-label="Menos">−</button><span>${b.q}</span><button type="button" data-b="${i}" data-d="1" aria-label="Más">+</button></div></div>`).join("");
 }
-function lineas(){const L=[];PRODS.forEach(p=>{if(p.q>0)L.push([(p.kilo?num(p.q)+" kg ":p.q+" ")+p.n,precio(p,p.q)])});BEBS.forEach(b=>{if(b.q>0)L.push([b.q+" "+b.n,b.q*b.p])});return L}
+function lineas(){const L=[];PRODS.concat(OTROS).forEach(p=>{if(p.q>0)L.push([(p.kilo?num(p.q)+" kg ":p.q+" ")+p.n,precio(p,p.q)])});BEBS.forEach(b=>{if(b.q>0)L.push([b.q+" "+b.n,b.q*b.p])});return L}
 function rRes(){
  const L=lineas(),t=L.reduce((s,l)=>s+l[1],0),ab=Math.ceil(t*ABONO/100)*100;
  $("#res").innerHTML=(L.length?L.map(l=>`<div class="l"><span>${l[0]}</span><span>${plata(l[1])}</span></div>`).join(""):`<p class="nota">Elige productos para ver el total.</p>`)+`<div class="tot"><span>Total</span><b>${plata(t)}</b></div>`+(t?`<p class="nota">Abono ${NEG.abono}%: <b>${plata(ab)}</b> · resto al retirar: ${plata(t-ab)}</p>`:"");
  $("#txAb").textContent=t?"("+plata(ab)+")":"";$("#txTo").textContent=t?"("+plata(t)+")":"";
- $("#barTot").textContent=plata(t);
+ $("#barTot").textContent=plata(t);document.querySelectorAll(".otTot").forEach(x=>x.textContent=plata(t));
  const p0=PRODS.find(p=>!p.kilo)||PRODS[0];$("#sugTxt").textContent=p0?(principal?"Calculamos porciones de comida principal: ":"Calculamos porciones de picoteo: ")+num(principal?p0.pri:p0.pic)+" "+p0.n.toLowerCase()+" por persona.":"";
  dibujar();enlace();
 }
-function todo(){rProds();rBebs();rRes()}
+function todo(){rProds();rOtros();rBebs();rRes()}
 function dibujar(){
  const s=$("#tray"),W=s.clientWidth,H=s.clientHeight;if(!W)return;
  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
@@ -309,16 +326,18 @@ const ro=new ResizeObserver(dibujar);ro.observe($("#tray"));
 function texto(){
  const L=lineas(),t=L.reduce((s,l)=>s+l[1],0),ab=Math.ceil(t*ABONO/100)*100,total=$("#pTo").checked;
  const d=$("#dia").value?new Date($("#dia").value+"T12:00"):null;
- return "Hola Pepe Grillo! Quiero hacer este pedido de cóctel:\n"+L.map(l=>"• "+l[0]+": "+plata(l[1])).join("\n")+"\n\nTotal: "+plata(t)+"\nPara: "+pers+" personas"+
+ const conCoctel=PRODS.some(p=>p.q>0);
+ return "Hola Pepe Grillo! Quiero hacer este pedido:\n"+L.map(l=>"• "+l[0]+": "+plata(l[1])).join("\n")+"\n\nTotal: "+plata(t)+(conCoctel?"\nCóctel para: "+pers+" personas":"")+
   "\nRetiro en el local: "+(d?d.toLocaleDateString("es-CL",{weekday:"long",day:"numeric",month:"long"}):"?")+" a las "+$("#hora").value+
   "\nNombre: "+$("#nom").value.trim()+"\nTeléfono: "+$("#tel").value.trim()+"\nPago: "+(total?"pago total "+plata(t):"abono "+NEG.abono+"% "+plata(ab)+" (resto al retirar)")+" por transferencia"+($("#obs").value.trim()?"\nComentarios: "+$("#obs").value.trim():"");
 }
-function faltas(){const f=[];if(!lineas().some(l=>!/ L$/.test(l[0])))f.push("elige al menos un producto de cóctel");if(!$("#nom").value.trim())f.push("tu nombre");if($("#tel").value.replace(/\D/g,"").length<8)f.push("tu teléfono");
+function faltas(){const f=[];if(!lineas().some(l=>!/ L$/.test(l[0])))f.push("elige al menos un producto");if(!$("#nom").value.trim())f.push("tu nombre");if($("#tel").value.replace(/\D/g,"").length<8)f.push("tu teléfono");
  const d=$("#dia").value,h=$("#hora").value;if(!d)f.push("el día de retiro");else{const e=new Date(d+"T"+h);if(e-new Date()<ANT*36e5)f.push("un día y hora con "+ANT+" horas de anticipación")}return f}
 function enlace(){const f=faltas();$("#enviar").href=f.length?"#":"https://wa.me/"+WA+"?text="+encodeURIComponent(texto());$("#enviar").target=f.length?"":"_blank"}
 $("#enviar").addEventListener("click",e=>{const f=faltas();if(f.length){e.preventDefault();$("#err").hidden=false;$("#err").textContent="Falta: "+f.join(", ")+"."}else $("#err").hidden=true});
 document.addEventListener("click",e=>{const b=e.target.closest("button[data-d]");if(b){const d=+b.dataset.d;
- if(b.dataset.i!=null){const p=PRODS[+b.dataset.i];if(d>0)p.q=p.q?+(p.q+paso(p)).toFixed(2):sugerido(p);else p.q=p.q-paso(p)<p.min?0:+(p.q-paso(p)).toFixed(2);p.on=p.q>0;rProds()}
+ if(b.dataset.o!=null){const p=OTROS[+b.dataset.o];if(d>0)p.q=p.q?+(p.q+paso(p)).toFixed(2):sugerido(p);else p.q=p.q-paso(p)<p.min?0:+(p.q-paso(p)).toFixed(2);rOtros()}
+ else if(b.dataset.i!=null){const p=PRODS[+b.dataset.i];if(d>0)p.q=p.q?+(p.q+paso(p)).toFixed(2):sugerido(p);else p.q=p.q-paso(p)<p.min?0:+(p.q-paso(p)).toFixed(2);p.on=p.q>0;rProds()}
  else{const x=BEBS[+b.dataset.b];x.q=Math.max(0,x.q+d);rBebs()}rRes();return}
  if(e.target.id==="ponBeb"){const n=cuantasBeb();BEBS.forEach(b=>b.q=0);const g=BEBS.filter(b=>b.l>=3&&b.c!=="w").sort((x,y)=>(y.s||0)-(x.s||0)).slice(0,3);const k=g.length?g:BEBS.slice(0,3);k.forEach((b,i)=>b.q=Math.floor(n/k.length)+(i<n%k.length?1:0));rBebs();rRes()}
  const t=e.target.closest("#tipo button");if(t){principal=t.dataset.v==="1";document.querySelectorAll("#tipo button").forEach(x=>x.classList.toggle("on",x===t));sugerir();todo()}});
