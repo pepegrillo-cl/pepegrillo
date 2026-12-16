@@ -1,5 +1,5 @@
 // Pepe Grillo: datos de la página (los arma el Ecosistema; no editar a mano)
-window.PG_DATOS={"actualizado":"2026-12-15 14:22",
+window.PG_DATOS={"actualizado":"2026-12-16 08:01",
 "negocio":{"nombre":"Minimarket Pepe Grillo","direccion":"Luis Matte Larraín 1075","whatsapp":"56935347873","abono":20,"anticipacion":24,"horario":[[7,22],[7,22],[7,22],[7,22],[7,22],[11,22],[11,22]]},
 "coctel":[
 {"cod":"MINILUNCH","n":"Mini lunch jamón y queso","d":"Formato cóctel.","kilo":false,"porKg":0,"tr":[[50,10000],[90,16000],[120,21000]],"min":50,"pic":3,"pri":5,"cat":"COCTEL"},
@@ -12,8 +12,8 @@ window.PG_DATOS={"actualizado":"2026-12-15 14:22",
 {"cod":"S","n":"Sopaipillas pack 12U","d":"Pack de 12 sopaipillas hechas a mano, congeladas.","kilo":false,"porKg":0,"tr":[[1,1700]],"min":0,"pic":0,"pri":0,"cat":"MASAS","stk":true,"hay":true},
 {"cod":"E","n":"Empanaditas de queso pack 12U","d":"Pack de 12 empanaditas de queso hechas a mano, congeladas.","kilo":false,"porKg":0,"tr":[[1,2900]],"min":0,"pic":0,"pri":0,"cat":"MASAS","stk":true,"hay":false}],
 "bebidas":[
-{"cod":"7801610323236","n":"Coca-Cola 3 L","p":3500,"l":3,"c":"c","s":5},
-{"cod":"7801620001223","n":"Kem 3 L","p":2900,"l":3,"c":"y","s":5},
+{"cod":"7801610323236","n":"Coca-Cola 3 L","p":3500,"l":3,"c":"c","s":4},
+{"cod":"7801620001223","n":"Kem 3 L","p":2900,"l":3,"c":"y","s":4},
 {"cod":"7801620017552","n":"Pepsi 3 L","p":2900,"l":3,"c":"c","s":2},
 {"cod":"7801620852955","n":"Cachantun con gas 1,5 L","p":1350,"l":1.5,"c":"w","s":2},
 {"cod":"7801620006600","n":"Cachantun Mas citrus 1,5 L","p":1700,"l":1.5,"c":"w","s":6},
@@ -28,5 +28,5 @@ window.PG_DATOS={"actualizado":"2026-12-15 14:22",
 {"cod":"7801620008796","n":"Watts mango 0 azúcar 1,5 L","p":2200,"l":1.5,"c":"o","s":5},
 {"cod":"7801620011604","n":"Watts naranja 1,5 L","p":2200,"l":1.5,"c":"o","s":1},
 {"cod":"7801620010850","n":"Watts naranja manzana 1,5 L","p":2200,"l":1.5,"c":"o","s":3},
-{"cod":"7801620004132","n":"Watts naranja plátano 1,5 L","p":2200,"l":1.5,"c":"o","s":9},
+{"cod":"7801620004132","n":"Watts naranja plátano 1,5 L","p":2200,"l":1.5,"c":"o","s":8},
 {"cod":"7801620011635","n":"Watts piña 1,5 L","p":2200,"l":1.5,"c":"y","s":4}]};
