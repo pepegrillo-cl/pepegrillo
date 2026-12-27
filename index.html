@@ -103,6 +103,7 @@ input[type=range]{flex:1;accent-color:var(--g);height:30px;min-width:160px}
 .seg button.on{background:var(--g);border-color:var(--g);color:#fff}
 .prod{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:14px 0;border-top:1px solid var(--line);align-items:center}
 .prod:first-of-type{border-top:0}
+.pzf{width:84px;height:84px;border-radius:50%;object-fit:cover;float:left;margin:2px 14px 6px 0;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .prod b{font-size:17px}.prod small{display:block;color:var(--soft);font-size:14px}
 .tr{font-size:13px;color:var(--soft)}
 .lista{display:table;margin-top:6px;font-size:12px;font-weight:800;color:#0f6e25;background:#e3f5e6;border-radius:999px;padding:3px 10px}
@@ -347,13 +348,18 @@ function rProds(){
   <div class="step"><button type="button" data-i="${i}" data-d="-1" aria-label="Menos">−</button><span>${q?(p.kilo?num(q)+" kg":q):"—"}</span><button type="button" data-i="${i}" data-d="1" aria-label="Más">+</button></div>
   <div class="pp"><span>${q?(p.kilo?"≈ "+Math.round(q*p.porKg)+" unidades":(pp?"alcanza para "+Math.floor(q/pp)+" personas":q+(q===1?" unidad":" unidades"))):"No incluido"}</span><b>${q?plata(precio(p,q)):""}</b></div></div>`}).join("");
 }
-function tarjeta(p,attr){const q=p.q;const tr=p.tr.map(t=>(p.kilo?num(t[0])+" kg":t[0])+" = "+plata(t[1])).join(" · ");
+// (27-12) Foto de cada pizza (imagen referencial): fotos/pizza-<código>.webp
+const FOTO_PZ={PZPE:1,PZMA:1,PZCA:1,PZTC:1,PZSO:1,PZCP:1,PZHA:1};
+// Ingredientes solo para la web (en el programa no hacen falta)
+const INGR_PZ={PZPE:"Pepperoni y orégano.",PZMA:"Queso mozzarella, queso gauda y albahaca.",PZCA:"Longaniza de Chillán y orégano.",PZTC:"Tocino y choclo.",PZSO:"Salame y orégano.",PZCP:"Chorizo parrillero, pimentón y orégano.",PZHA:"Tocino, jamón y piña."};
+OTROS.forEach(p=>{const k=(p.cod||"").toUpperCase();if(INGR_PZ[k])p.d=INGR_PZ[k]});
+function tarjeta(p,attr){const q=p.q;const im=p.cod&&FOTO_PZ[p.cod.toUpperCase()]?`<img class="pzf" src="fotos/pizza-${p.cod.toLowerCase()}.webp" alt="${p.n}" loading="lazy" width="84" height="84">`:"";const tr=p.tr.map(t=>(p.kilo?num(t[0])+" kg":t[0])+" = "+plata(t[1])).join(" · ");
  const tag=(p.enl?`<span class="lista">${p.enl}</span>`:"")+(p.stk?`<span class="lista${p.hay?"":" ago"}">${p.hay?"Listo para llevar · congelado":"Agotado por ahora · pídelo y lo hacemos"}</span>`:`<span class="lista ago">Por encargo${p.min>1?" · desde "+p.min:""}</span>`);
- return `<div class="prod"><div><b>${p.n}</b><small>${p.d}</small><span class="tr">${tr}</span>${tag}</div>
+ return `<div class="prod"><div>${im}<b>${p.n}</b><small>${p.d}</small><span class="tr">${tr}</span>${tag}</div>
   <div class="step"><button type="button" ${attr} data-d="-1" aria-label="Menos">−</button><span>${q?(p.kilo?num(q)+" kg":q):"—"}</span><button type="button" ${attr} data-d="1" aria-label="Más">+</button></div>
   <div class="pp"><span>${q?(p.kilo?num(q)+" kg":q+(q===1?" unidad":" unidades")):"No incluido"}</span><b>${q?plata(precio(p,q)):""}</b></div></div>`}
 function rOtros(){document.querySelectorAll(".encargo .panel[data-cat]").forEach(el=>{const c=el.dataset.cat;
- el.innerHTML=OTROS.map((p,i)=>p.cat===c?tarjeta(p,`data-o="${i}"`):"").join("")})}
+ el.innerHTML=OTROS.map((p,i)=>p.cat===c?tarjeta(p,`data-o="${i}"`):"").join("")+(OTROS.some(p=>p.cat===c&&p.cod&&FOTO_PZ[p.cod.toUpperCase()])?`<p class="nota">Imágenes referenciales.</p>`:"")})}
 function rPizarra(){const ul=document.getElementById("pizarra");if(!ul)return;
  const extra=OTROS.filter(p=>p.stk&&p.hay).slice(0,2).map(p=>`<li><span>${p.n.replace(/ pack 12U$/i,"")}</span><b>${plata(p.tr[0]?p.tr[0][1]:0)}</b></li>`);
  if(OTROS.some(p=>!p.stk))extra.push(`<li><span>Masas de empanada</span><b>por encargo</b></li>`);
