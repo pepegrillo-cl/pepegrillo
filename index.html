@@ -325,11 +325,16 @@ CATS.slice().reverse().forEach(c=>{if(!OTROS.some(p=>p.cat===c[0]))return;
 const BEBS=(D?D.bebidas:[]).map(b=>Object.assign({},b,{q:0}));
 const COL={c:"#3b1d12",k:"#2b2b2b",o:"#f28c28",y:"#ffd23f",r:"#b7473a",g:"#7cc96b",w:"#9ad4f0"};
 const $=s=>document.querySelector(s);
-const plata=n=>"$"+Math.round(n).toLocaleString("es-CL");
+const plata=n=>(n<0?"−":"")+"$"+Math.round(Math.abs(n)).toLocaleString("es-CL");
 const num=n=>(Math.round(n*100)/100).toLocaleString("es-CL");
 let pers=30,principal=false;
 PRODS.forEach(p=>p.q=0);
-function precio(p,q){if(q<=0)return 0;const t=p.tr.find(t=>Math.abs(t[0]-q)<1e-4);if(t)return t[1];let b=p.tr[0];p.tr.forEach(t=>{if(t[0]<=q)b=t});return Math.round(q*b[1]/b[0]/100)*100}
+// (27-12) Sabores enlazados: pizzas (cat PIZZAS) con los mismos tramos se suman para la promo (ej. 2 por $12.990, mezclando sabores)
+const GRUPOS=(()=>{const g={};OTROS.forEach(p=>{if(p.cat!=="PIZZAS"||p.kilo||p.tr.length<2||Math.abs(p.tr[0][0]-1)>1e-4)return;const k=JSON.stringify(p.tr);(g[k]=g[k]||[]).push(p)});
+ return Object.values(g).filter(a=>a.length>1).map(a=>{const t=a[0].tr.filter(x=>x[0]>1)[0];a.forEach(p=>p.enl="Combina sabores: "+t[0]+" por "+plata(t[1]));return {ps:a,tr:a[0].tr,et:t[0]+" por "+plata(t[1])}})})();
+function precioGrupo(tr,Q){let r=Q,s=0;tr.slice().sort((x,y)=>y[0]-x[0]).forEach(t=>{const n=Math.floor(r/t[0]+1e-9);s+=n*t[1];r-=n*t[0]});return s}
+function unitario(p){return p.tr[0][1]/p.tr[0][0]}
+function precio(p,q){if(p.enl)return Math.round(q*unitario(p));if(q<=0)return 0;const t=p.tr.find(t=>Math.abs(t[0]-q)<1e-4);if(t)return t[1];let b=p.tr[0];p.tr.forEach(t=>{if(t[0]<=q)b=t});return Math.round(q*b[1]/b[0]/100)*100}
 function sugerido(p){const pp=principal?p.pri:p.pic;if(!pp&&!p.kilo)return Math.max(p.min,1);let q;if(p.kilo){q=Math.ceil(pers*pp/p.porKg*2)/2}else{q=Math.ceil(pers*pp);if(q>=10)q=Math.ceil(q/5)*5}return Math.max(q,p.min)}
 function sugerir(){PRODS.forEach(p=>{if(p.on)p.q=sugerido(p)});}
 function paso(p){return p.kilo?0.5:(p.pic||p.pri)?5:(p.min>=12?12:1)}
@@ -343,7 +348,7 @@ function rProds(){
   <div class="pp"><span>${q?(p.kilo?"≈ "+Math.round(q*p.porKg)+" unidades":(pp?"alcanza para "+Math.floor(q/pp)+" personas":q+(q===1?" unidad":" unidades"))):"No incluido"}</span><b>${q?plata(precio(p,q)):""}</b></div></div>`}).join("");
 }
 function tarjeta(p,attr){const q=p.q;const tr=p.tr.map(t=>(p.kilo?num(t[0])+" kg":t[0])+" = "+plata(t[1])).join(" · ");
- const tag=p.stk?`<span class="lista${p.hay?"":" ago"}">${p.hay?"Listo para llevar · congelado":"Agotado por ahora · pídelo y lo hacemos"}</span>`:`<span class="lista ago">Por encargo${p.min>1?" · desde "+p.min:""}</span>`;
+ const tag=(p.enl?`<span class="lista">${p.enl}</span>`:"")+(p.stk?`<span class="lista${p.hay?"":" ago"}">${p.hay?"Listo para llevar · congelado":"Agotado por ahora · pídelo y lo hacemos"}</span>`:`<span class="lista ago">Por encargo${p.min>1?" · desde "+p.min:""}</span>`);
  return `<div class="prod"><div><b>${p.n}</b><small>${p.d}</small><span class="tr">${tr}</span>${tag}</div>
   <div class="step"><button type="button" ${attr} data-d="-1" aria-label="Menos">−</button><span>${q?(p.kilo?num(q)+" kg":q):"—"}</span><button type="button" ${attr} data-d="1" aria-label="Más">+</button></div>
   <div class="pp"><span>${q?(p.kilo?num(q)+" kg":q+(q===1?" unidad":" unidades")):"No incluido"}</span><b>${q?plata(precio(p,q)):""}</b></div></div>`}
@@ -359,7 +364,8 @@ function rBebs(){
  $("#sugBeb").innerHTML=`<span>Para ${pers} personas sugerimos unos <b>${num(pers*0.4)} litros</b>: ${n} bebidas de 3 L.</span><button type="button" id="ponBeb">Agregar sugerencia</button>`;
  $("#bebs").innerHTML=BEBS.map((b,i)=>`<div class="bb"><div><b>${b.n}</b>${plata(b.p)}</div><div class="step"><button type="button" data-b="${i}" data-d="-1" aria-label="Menos">−</button><span>${b.q}</span><button type="button" data-b="${i}" data-d="1" aria-label="Más">+</button></div></div>`).join("");
 }
-function lineas(){const L=[];PRODS.concat(OTROS).forEach(p=>{if(p.q>0)L.push([(p.kilo?num(p.q)+" kg ":p.q+" ")+p.n,precio(p,p.q)])});BEBS.forEach(b=>{if(b.q>0)L.push([b.q+" "+b.n,b.q*b.p])});return L}
+function lineas(){const L=[];PRODS.concat(OTROS).forEach(p=>{if(p.q>0)L.push([(p.kilo?num(p.q)+" kg ":p.q+" ")+p.n,precio(p,p.q)])});
+ GRUPOS.forEach(g=>{const Q=g.ps.reduce((s,p)=>s+p.q,0);if(Q<=0)return;const d=precioGrupo(g.tr,Q)-g.ps.reduce((s,p)=>s+precio(p,p.q),0);if(d<-0.5)L.push(["Promo "+g.et+" (sabores combinados)",d])});BEBS.forEach(b=>{if(b.q>0)L.push([b.q+" "+b.n,b.q*b.p])});return L}
 function rRes(){
  const L=lineas(),t=L.reduce((s,l)=>s+l[1],0),ab=Math.ceil(t*ABONO/100)*100;
  $("#res").innerHTML=(L.length?L.map(l=>`<div class="l"><span>${l[0]}</span><span>${plata(l[1])}</span></div>`).join(""):`<p class="nota">Elige productos para ver el total.</p>`)+`<div class="tot"><span>Total</span><b>${plata(t)}</b></div>`+(t?`<p class="nota">Abono ${NEG.abono}%: <b>${plata(ab)}</b> · resto al retirar: ${plata(t-ab)}</p>`:"");
