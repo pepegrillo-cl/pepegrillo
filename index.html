@@ -118,6 +118,8 @@ input[type=range]{flex:1;accent-color:var(--g);height:30px;min-width:160px}
 .partner a{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-weight:700;color:#c13584;text-decoration:none}
 .sab{margin:8px 6px 0 0;padding:7px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:var(--bg);color:var(--ink);max-width:100%}
 .sab.falta{border-color:var(--red)}
+.marca-falta{outline:3px solid var(--red)!important;outline-offset:2px;animation:latido 1s ease 2}
+@keyframes latido{50%{outline-color:transparent}}
 #carrito{scroll-margin-top:12px}
 .pzf{width:84px;height:84px;border-radius:50%;object-fit:cover;float:left;margin:2px 14px 6px 0;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .prod b{font-size:17px}.prod small{display:block;color:var(--soft);font-size:14px}
@@ -288,8 +290,7 @@ img{max-width:100%}
           <div class="opt"><input type="radio" checked id="ret" name="ent"><div><b>Retiro en el local</b><br><span class="nota"><span class="dir">Luis Matte Larraín 1075</span></span></div></div>
           <div class="opt off"><input type="radio" disabled name="ent"><div><b>Despacho a domicilio</b><br><span class="nota">Muy pronto</span></div></div>
           <label>Pago</label>
-          <label class="opt" for="pAb"><input type="radio" id="pAb" name="pago" checked><div><b>Abono del <span id="pctAb">20</span>% <span id="txAb"></span></b><br><span class="nota">El resto lo pagas al retirar.</span></div></label>
-          <label class="opt" for="pTo"><input type="radio" id="pTo" name="pago"><div><b>Pago total <span id="txTo"></span></b><br><span class="nota">Retiras sin pagar nada más.</span></div></label>
+          <div class="opt"><input type="radio" id="pTo" name="pago" checked><div><b>Pago total por transferencia <span id="txTo"></span></b><br><span class="nota">Tu pedido queda confirmado cuando recibimos el pago. Retiras sin pagar nada más.</span></div></div>
           <label for="obs">Comentarios (opcional)</label><textarea id="obs" rows="2" placeholder="Ej: la mitad sin queso"></textarea>
         </form>
       </div>
@@ -396,8 +397,8 @@ function lineas(){const L=[];PRODS.concat(OTROS).forEach(p=>{if(p.q>0)L.push([(p
  GRUPOS.forEach(g=>{const Q=g.ps.reduce((s,p)=>s+p.q,0);if(Q<=0)return;const d=precioGrupo(g.tr,Q)-g.ps.reduce((s,p)=>s+precio(p,p.q),0);if(d<-0.5)L.push(["Promo "+g.et+" (sabores combinados)",d])});BEBS.forEach(b=>{if(b.q>0)L.push([b.q+" "+b.n,b.q*b.p])});return L}
 function rRes(){
  const L=lineas(),t=L.reduce((s,l)=>s+l[1],0),ab=Math.ceil(t*ABONO/100)*100;
- $("#res").innerHTML=(L.length?L.map(l=>`<div class="l"><span>${l[0]}</span><span>${plata(l[1])}</span></div>`).join(""):`<p class="nota">Elige productos para ver el total.</p>`)+`<div class="tot"><span>Total</span><b>${plata(t)}</b></div>`+(t?`<p class="nota">Abono ${NEG.abono}%: <b>${plata(ab)}</b> · resto al retirar: ${plata(t-ab)}</p>`:"");
- $("#txAb").textContent=t?"("+plata(ab)+")":"";$("#txTo").textContent=t?"("+plata(t)+")":"";
+ $("#res").innerHTML=(L.length?L.map(l=>`<div class="l"><span>${l[0]}</span><span>${plata(l[1])}</span></div>`).join(""):`<p class="nota">Elige productos para ver el total.</p>`)+`<div class="tot"><span>Total</span><b>${plata(t)}</b></div>`+(t?`<p class="nota">Pago total por transferencia al confirmar el pedido.</p>`:"");
+ $("#txTo").textContent=t?"("+plata(t)+")":"";
  $("#barTot").textContent=plata(t);document.querySelectorAll(".otTot").forEach(x=>x.textContent=plata(t));
  const p0=PRODS.find(p=>!p.kilo)||PRODS[0];$("#sugTxt").textContent=p0?(principal?"Calculamos porciones de comida principal: ":"Calculamos porciones de picoteo: ")+num(principal?p0.pri:p0.pic)+" "+p0.n.toLowerCase()+" por persona.":"";
  dibujar();enlace();
@@ -428,12 +429,20 @@ function texto(){
  const conCoctel=PRODS.some(p=>p.q>0);
  return "Hola Pepe Grillo! Quiero hacer este pedido:\n"+L.map(l=>"• "+l[0]+": "+plata(l[1])).join("\n")+"\n\nTotal: "+plata(t)+(conCoctel?"\nPicoteo para: "+pers+" personas":"")+
   "\nRetiro en el local: "+(d?d.toLocaleDateString("es-CL",{weekday:"long",day:"numeric",month:"long"}):"?")+" a las "+$("#hora").value+
-  "\nNombre: "+$("#nom").value.trim()+"\nTeléfono: "+$("#tel").value.trim()+"\nPago: "+(total?"pago total "+plata(t):"abono "+NEG.abono+"% "+plata(ab)+" (resto al retirar)")+" por transferencia"+($("#obs").value.trim()?"\nComentarios: "+$("#obs").value.trim():"");
+  "\nNombre: "+$("#nom").value.trim()+"\nTeléfono: "+$("#tel").value.trim()+"\nPago: pago total "+plata(t)+" por transferencia"+($("#obs").value.trim()?"\nComentarios: "+$("#obs").value.trim():"");
 }
 function faltas(){const f=[];if(!lineas().some(l=>!/ L$/.test(l[0])))f.push("elige al menos un producto");if(OTROS.some(p=>eligeSabor(p)&&p.q>0&&Array.from({length:p.q},(_,k)=>(p.sab||[])[k]).some(x=>!x)))f.push("el sabor de la pizza de la promo");if(!$("#nom").value.trim())f.push("tu nombre");if($("#tel").value.replace(/\D/g,"").length<8)f.push("tu teléfono");
  const d=$("#dia").value,h=$("#hora").value;if(!d)f.push("el día de retiro");else if(!horasDia(new Date(d+"T12:00")))f.push("otro día de retiro (ese día estamos cerrados)");else{const e=new Date(d+"T"+h);if(e-new Date()<ANT*36e5)f.push("un día y hora con "+ANT+" horas de anticipación")}return f}
 function enlace(){const f=faltas();$("#enviar").href=f.length?"#":"https://wa.me/"+WA+"?text="+encodeURIComponent(texto());$("#enviar").target=f.length?"":"_blank"}
-$("#enviar").addEventListener("click",e=>{const f=faltas();if(f.length){e.preventDefault();$("#err").hidden=false;$("#err").textContent="Falta: "+f.join(", ")+"."}else $("#err").hidden=true});
+// (27-12) Si falta algo, lleva al primer dato que falta y lo marca
+function irAFalta(){let el=null;
+ if(!lineas().some(l=>!/ L$/.test(l[0])))el=document.querySelector("#pizzas .panel, .encargo .panel, #prods");
+ else{const ss=[...document.querySelectorAll("select.sab")].find(x=>!x.value);
+  if(ss)el=ss;else if(!$("#nom").value.trim())el=$("#nom");else if($("#tel").value.replace(/\D/g,"").length<8)el=$("#tel");
+  else{const d=$("#dia").value;el=d&&horasDia(new Date(d+"T12:00"))?$("#hora"):$("#dia")}}
+ if(!el)return;el.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>{try{el.focus({preventScroll:true})}catch(x){}},350);
+ el.classList.add("marca-falta");setTimeout(()=>el.classList.remove("marca-falta"),2200)}
+$("#enviar").addEventListener("click",e=>{const f=faltas();if(f.length){e.preventDefault();$("#err").hidden=false;$("#err").textContent="Falta: "+f.join(", ")+".";irAFalta()}else $("#err").hidden=true});
 document.addEventListener("click",e=>{const b=e.target.closest("button[data-d]");if(b){const d=+b.dataset.d;
  if(b.dataset.o!=null){const p=OTROS[+b.dataset.o];if(d>0)p.q=p.q?+(p.q+paso(p)).toFixed(2):sugerido(p);else p.q=p.q-paso(p)<p.min?0:+(p.q-paso(p)).toFixed(2);rOtros()}
  else if(b.dataset.i!=null){const p=PRODS[+b.dataset.i];if(d>0)p.q=p.q?+(p.q+paso(p)).toFixed(2):sugerido(p);else p.q=p.q-paso(p)<p.min?0:+(p.q-paso(p)).toFixed(2);p.on=p.q>0;rProds()}
@@ -461,7 +470,6 @@ function horas(){const d=$("#dia").value?new Date($("#dia").value+"T12:00"):man,
 $("#dia").addEventListener("change",horas);horas();
 document.addEventListener("change",e=>{const x=e.target.closest("select.sab");if(!x)return;const p=OTROS[+x.dataset.o];p.sab=p.sab||[];p.sab[+x.dataset.k]=x.value;x.classList.toggle("falta",!x.value);rRes()});
 const msg=encodeURIComponent("Hola Pepe Grillo! Tengo una consulta:");["#navWa","#heroWa","#dondeWa"].forEach(s=>{$(s).href="https://wa.me/"+WA+"?text="+msg;$(s).target="_blank"});
-$("#pctAb").textContent=NEG.abono;
 document.querySelectorAll(".dir").forEach(x=>x.textContent=NEG.direccion);const mp=document.querySelector('a[href^="https://www.google.com/maps"]');if(mp)mp.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(NEG.direccion);
 const w=String(WA);$("#waTxt").textContent="WhatsApp: +"+w.slice(0,2)+" "+w.slice(2,3)+" "+w.slice(3,7)+" "+w.slice(7);
 if(D&&D.actualizado)$("#act").textContent="Precios actualizados el "+D.actualizado.slice(8,10)+"-"+D.actualizado.slice(5,7)+"-"+D.actualizado.slice(0,4)+".";
