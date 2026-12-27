@@ -116,6 +116,9 @@ input[type=range]{flex:1;accent-color:var(--g);height:30px;min-width:160px}
 .partner small{display:block;font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--g)}
 .partner b{font-size:17px}
 .partner a{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-weight:700;color:#c13584;text-decoration:none}
+.sab{margin:8px 6px 0 0;padding:7px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:var(--bg);color:var(--ink);max-width:100%}
+.sab.falta{border-color:var(--red)}
+#carrito{scroll-margin-top:12px}
 .pzf{width:84px;height:84px;border-radius:50%;object-fit:cover;float:left;margin:2px 14px 6px 0;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .prod b{font-size:17px}.prod small{display:block;color:var(--soft);font-size:14px}
 .tr{font-size:13px;color:var(--soft)}
@@ -291,7 +294,7 @@ img{max-width:100%}
         </form>
       </div>
     </div>
-    <aside class="side">
+    <aside class="side" id="carrito">
       <div class="tray"><svg id="tray" role="img" aria-label="Bandeja con tu pedido"></svg></div>
       <div class="res" id="res"></div>
       <a class="btn g" id="enviar" href="#">Enviar pedido por WhatsApp</a>
@@ -321,7 +324,7 @@ img{max-width:100%}
 </div></section>
 
 <footer class="band"><div class="wrap"><span>Minimarket Pepe Grillo · <span class="dir">Luis Matte Larraín 1075</span></span><span>Efectivo, débito, crédito y transferencia</span><span>Resolución Sanitaria N° 27915 · SEREMI de Salud RM</span></div></footer>
-<div class="bar"><b id="barTot">$0</b><a id="barBtn" href="#coctel">Ver pedido</a></div>
+<div class="bar"><b id="barTot">$0</b><a id="barBtn" href="#carrito">Ver pedido</a></div>
 
 <script>
 {
@@ -348,7 +351,7 @@ const GRUPOS=(()=>{const g={};OTROS.forEach(p=>{if(p.cat!=="PIZZAS"||p.kilo||p.t
  return Object.values(g).filter(a=>a.length>1).map(a=>{const t=a[0].tr.filter(x=>x[0]>1)[0];a.forEach(p=>p.enl="Combina sabores: "+t[0]+" por "+plata(t[1]));return {ps:a,tr:a[0].tr,et:t[0]+" por "+plata(t[1])}})})();
 function precioGrupo(tr,Q){let r=Q,s=0;tr.slice().sort((x,y)=>y[0]-x[0]).forEach(t=>{const n=Math.floor(r/t[0]+1e-9);s+=n*t[1];r-=n*t[0]});return s}
 function unitario(p){return p.tr[0][1]/p.tr[0][0]}
-function precio(p,q){if(p.enl)return Math.round(q*unitario(p));if(q<=0)return 0;const t=p.tr.find(t=>Math.abs(t[0]-q)<1e-4);if(t)return t[1];let b=p.tr[0];p.tr.forEach(t=>{if(t[0]<=q)b=t});return Math.round(q*b[1]/b[0]/100)*100}
+function precio(p,q){if(p.enl||(p.tr.length===1&&Math.abs(p.tr[0][0]-1)<1e-4))return Math.round(q*unitario(p));if(q<=0)return 0;const t=p.tr.find(t=>Math.abs(t[0]-q)<1e-4);if(t)return t[1];let b=p.tr[0];p.tr.forEach(t=>{if(t[0]<=q)b=t});return Math.round(q*b[1]/b[0]/100)*100}
 function sugerido(p){const pp=principal?p.pri:p.pic;if(!pp&&!p.kilo)return Math.max(p.min,1);let q;if(p.kilo){q=Math.ceil(pers*pp/p.porKg*2)/2}else{q=Math.ceil(pers*pp);if(q>=10)q=Math.ceil(q/5)*5}return Math.max(q,p.min)}
 function sugerir(){PRODS.forEach(p=>{if(p.on)p.q=sugerido(p)});}
 function paso(p){return p.kilo?0.5:(p.pic||p.pri)?5:(p.min>=12?12:1)}
@@ -363,12 +366,16 @@ function rProds(){
 }
 // (27-12) Foto de cada pizza (imagen referencial): fotos/pizza-<código>.webp
 const FOTO_PZ={PZPE:1,PZMA:1,PZCA:1,PZTC:1,PZSO:1,PZCP:1,PZHA:1};
+// (27-12) Promo pizza + bebida (PI): el cliente elige el sabor de cada pizza
+const SABORES=()=>OTROS.filter(x=>FOTO_PZ[(x.cod||"").toUpperCase()]).map(x=>x.n.replace(/^pizza familiar\s*/i,""));
+function eligeSabor(p){return (p.cod||"").toUpperCase()==="PI"}
+function selSabores(p,attr){if(!eligeSabor(p)||!(p.q>0))return "";p.sab=p.sab||[];const L=SABORES();if(!L.length)return "";let h="<div>";for(let k=0;k<p.q;k++)h+=`<select class="sab${p.sab[k]?"":" falta"}" ${attr} data-k="${k}"><option value="">Elige el sabor${p.q>1?" de la pizza "+(k+1):""}</option>${L.map(x=>`<option${p.sab[k]===x?" selected":""}>${x}</option>`).join("")}</select>`;return h+"</div>"}
 // Ingredientes solo para la web (en el programa no hacen falta)
 const INGR_PZ={PZPE:"Pepperoni y orégano.",PZMA:"Queso mozzarella, queso gauda y albahaca.",PZCA:"Longaniza de Chillán y orégano.",PZTC:"Tocino y choclo.",PZSO:"Salame y orégano.",PZCP:"Chorizo parrillero, pimentón y orégano.",PZHA:"Tocino, jamón y piña."};
 OTROS.forEach(p=>{const k=(p.cod||"").toUpperCase();if(INGR_PZ[k])p.d=INGR_PZ[k]});
 function tarjeta(p,attr){const q=p.q;const im=p.cod&&FOTO_PZ[p.cod.toUpperCase()]?`<img class="pzf" src="fotos/pizza-${p.cod.toLowerCase()}.webp" alt="${p.n}" loading="lazy" width="84" height="84">`:"";const tr=p.tr.map(t=>(p.kilo?num(t[0])+" kg":t[0])+" = "+plata(t[1])).join(" · ");
  const tag=(p.enl?`<span class="lista">${p.enl}</span>`:"")+(p.stk?`<span class="lista${p.hay?"":" ago"}">${p.hay?"Listo para llevar · congelado":"Agotado por ahora · pídelo y lo hacemos"}</span>`:`<span class="lista ago">Por encargo${p.min>1?" · desde "+p.min:""}</span>`);
- return `<div class="prod"><div>${im}<b>${p.n}</b><small>${p.d}</small><span class="tr">${tr}</span>${tag}</div>
+ return `<div class="prod"><div>${im}<b>${p.n}</b><small>${p.d}</small><span class="tr">${tr}</span>${tag}${selSabores(p,attr)}</div>
   <div class="step"><button type="button" ${attr} data-d="-1" aria-label="Menos">−</button><span>${q?(p.kilo?num(q)+" kg":q):"—"}</span><button type="button" ${attr} data-d="1" aria-label="Más">+</button></div>
   <div class="pp"><span>${q?(p.kilo?num(q)+" kg":q+(q===1?" unidad":" unidades")):"No incluido"}</span><b>${q?plata(precio(p,q)):""}</b></div></div>`}
 function rOtros(){document.querySelectorAll(".encargo .panel[data-cat]").forEach(el=>{const c=el.dataset.cat;
@@ -385,7 +392,7 @@ function rBebs(){
  $("#sugBeb").innerHTML=`<span>Para ${pers} personas sugerimos unos <b>${num(pers*0.4)} litros</b>: ${n} bebidas de 3 L.</span><button type="button" id="ponBeb">Agregar sugerencia</button>`;
  $("#bebs").innerHTML=BEBS.map((b,i)=>`<div class="bb"><div><b>${b.n}</b>${plata(b.p)}</div><div class="step"><button type="button" data-b="${i}" data-d="-1" aria-label="Menos">−</button><span>${b.q}</span><button type="button" data-b="${i}" data-d="1" aria-label="Más">+</button></div></div>`).join("");
 }
-function lineas(){const L=[];PRODS.concat(OTROS).forEach(p=>{if(p.q>0)L.push([(p.kilo?num(p.q)+" kg ":p.q+" ")+p.n,precio(p,p.q)])});
+function lineas(){const L=[];PRODS.concat(OTROS).forEach(p=>{if(p.q>0)L.push([(p.kilo?num(p.q)+" kg ":p.q+" ")+p.n+(eligeSabor(p)?" ("+Array.from({length:p.q},(_,k)=>(p.sab&&p.sab[k])||"sabor por elegir").join(", ")+")":""),precio(p,p.q)])});
  GRUPOS.forEach(g=>{const Q=g.ps.reduce((s,p)=>s+p.q,0);if(Q<=0)return;const d=precioGrupo(g.tr,Q)-g.ps.reduce((s,p)=>s+precio(p,p.q),0);if(d<-0.5)L.push(["Promo "+g.et+" (sabores combinados)",d])});BEBS.forEach(b=>{if(b.q>0)L.push([b.q+" "+b.n,b.q*b.p])});return L}
 function rRes(){
  const L=lineas(),t=L.reduce((s,l)=>s+l[1],0),ab=Math.ceil(t*ABONO/100)*100;
@@ -423,7 +430,7 @@ function texto(){
   "\nRetiro en el local: "+(d?d.toLocaleDateString("es-CL",{weekday:"long",day:"numeric",month:"long"}):"?")+" a las "+$("#hora").value+
   "\nNombre: "+$("#nom").value.trim()+"\nTeléfono: "+$("#tel").value.trim()+"\nPago: "+(total?"pago total "+plata(t):"abono "+NEG.abono+"% "+plata(ab)+" (resto al retirar)")+" por transferencia"+($("#obs").value.trim()?"\nComentarios: "+$("#obs").value.trim():"");
 }
-function faltas(){const f=[];if(!lineas().some(l=>!/ L$/.test(l[0])))f.push("elige al menos un producto");if(!$("#nom").value.trim())f.push("tu nombre");if($("#tel").value.replace(/\D/g,"").length<8)f.push("tu teléfono");
+function faltas(){const f=[];if(!lineas().some(l=>!/ L$/.test(l[0])))f.push("elige al menos un producto");if(OTROS.some(p=>eligeSabor(p)&&p.q>0&&Array.from({length:p.q},(_,k)=>(p.sab||[])[k]).some(x=>!x)))f.push("el sabor de la pizza de la promo");if(!$("#nom").value.trim())f.push("tu nombre");if($("#tel").value.replace(/\D/g,"").length<8)f.push("tu teléfono");
  const d=$("#dia").value,h=$("#hora").value;if(!d)f.push("el día de retiro");else if(!horasDia(new Date(d+"T12:00")))f.push("otro día de retiro (ese día estamos cerrados)");else{const e=new Date(d+"T"+h);if(e-new Date()<ANT*36e5)f.push("un día y hora con "+ANT+" horas de anticipación")}return f}
 function enlace(){const f=faltas();$("#enviar").href=f.length?"#":"https://wa.me/"+WA+"?text="+encodeURIComponent(texto());$("#enviar").target=f.length?"":"_blank"}
 $("#enviar").addEventListener("click",e=>{const f=faltas();if(f.length){e.preventDefault();$("#err").hidden=false;$("#err").textContent="Falta: "+f.join(", ")+"."}else $("#err").hidden=true});
@@ -452,6 +459,7 @@ const pad=n=>String(n).padStart(2,"0"),iso=d=>d.getFullYear()+"-"+pad(d.getMonth
 const man=new Date(hoy.getTime()+ANT*36e5);$("#dia").min=iso(man);$("#dia").value=iso(new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate()+2));
 function horas(){const d=$("#dia").value?new Date($("#dia").value+"T12:00"):man,x=horasDia(d),v=$("#hora").value;let o="";if(!x)o=`<option value="">Cerrado ese día · elige otra fecha</option>`;else for(let h=x[0]+1;h<=x[1]-1;h+=.5)o+=`<option>${pad(Math.floor(h))}:${h%1?"30":"00"}</option>`;$("#hora").innerHTML=o;$("#hora").value=v&&o.includes(">"+v+"<")?v:(o.includes(">18:00<")?"18:00":($("#hora").options[0]||{}).value||"")}
 $("#dia").addEventListener("change",horas);horas();
+document.addEventListener("change",e=>{const x=e.target.closest("select.sab");if(!x)return;const p=OTROS[+x.dataset.o];p.sab=p.sab||[];p.sab[+x.dataset.k]=x.value;x.classList.toggle("falta",!x.value);rRes()});
 const msg=encodeURIComponent("Hola Pepe Grillo! Tengo una consulta:");["#navWa","#heroWa","#dondeWa"].forEach(s=>{$(s).href="https://wa.me/"+WA+"?text="+msg;$(s).target="_blank"});
 $("#pctAb").textContent=NEG.abono;
 document.querySelectorAll(".dir").forEach(x=>x.textContent=NEG.direccion);const mp=document.querySelector('a[href^="https://www.google.com/maps"]');if(mp)mp.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(NEG.direccion);
