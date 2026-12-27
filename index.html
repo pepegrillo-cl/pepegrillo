@@ -111,6 +111,11 @@ input[type=range]{flex:1;accent-color:var(--g);height:30px;min-width:160px}
 .anuevo .hs{display:inline-flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;margin-top:8px}
 .anuevo .hs span{background:rgba(255,255,255,.12);border:1px solid rgba(255,201,40,.5);border-radius:99px;padding:3px 12px;font-size:14px;font-weight:700}
 .anuevo a{display:inline-block;margin-top:10px;background:var(--y);color:#2a2a20;font-weight:800;padding:8px 18px;border-radius:99px;text-decoration:none}
+.partner{display:flex;align-items:center;gap:14px;margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.partner img{width:64px;height:64px;border-radius:50%;background:#fff;flex:none;box-shadow:0 1px 6px rgba(0,0,0,.12)}
+.partner small{display:block;font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--g)}
+.partner b{font-size:17px}
+.partner a{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-weight:700;color:#c13584;text-decoration:none}
 .pzf{width:84px;height:84px;border-radius:50%;object-fit:cover;float:left;margin:2px 14px 6px 0;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .prod b{font-size:17px}.prod small{display:block;color:var(--soft);font-size:14px}
 .tr{font-size:13px;color:var(--soft)}
@@ -367,7 +372,9 @@ function tarjeta(p,attr){const q=p.q;const im=p.cod&&FOTO_PZ[p.cod.toUpperCase()
   <div class="step"><button type="button" ${attr} data-d="-1" aria-label="Menos">−</button><span>${q?(p.kilo?num(q)+" kg":q):"—"}</span><button type="button" ${attr} data-d="1" aria-label="Más">+</button></div>
   <div class="pp"><span>${q?(p.kilo?num(q)+" kg":q+(q===1?" unidad":" unidades")):"No incluido"}</span><b>${q?plata(precio(p,q)):""}</b></div></div>`}
 function rOtros(){document.querySelectorAll(".encargo .panel[data-cat]").forEach(el=>{const c=el.dataset.cat;
- el.innerHTML=OTROS.map((p,i)=>p.cat===c?tarjeta(p,`data-o="${i}"`):"").join("")+(OTROS.some(p=>p.cat===c&&p.cod&&FOTO_PZ[p.cod.toUpperCase()])?`<p class="nota">Imágenes referenciales.</p>`:"")})}
+ el.innerHTML=OTROS.map((p,i)=>p.cat===c?tarjeta(p,`data-o="${i}"`):"").join("")+(OTROS.some(p=>p.cat===c&&p.cod&&FOTO_PZ[p.cod.toUpperCase()])?`<p class="nota">Imágenes referenciales.</p>`:"")+(c==="PIZZAS"?PARTNER:"")})}
+// (27-12) Partner oficial de las pizzas
+const PARTNER=`<div class="partner"><img src="fotos/faracos-logo.webp" alt="Faraco's Meal" width="64" height="64" loading="lazy"><div><small>Partner oficial</small><b>Faraco's Meal · Pizza</b><br><a href="https://www.instagram.com/faracosmeal/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3 0-4.1.1C4.3 2.2 2.2 4.3 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.6 2.2 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.1 5.7-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.6-2.2-5.7-5.8-5.8C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 2.6.1 3.9 1.4 4 4 .1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.6-1.4 3.9-4 4-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.6-.1-3.9-1.4-4-4-.1-1-.1-1.3-.1-4s0-3 .1-4c.1-2.6 1.4-3.9 4-4 1-.1 1.3-.1 4-.1z"/></svg>Síguelos en Instagram @faracosmeal</a></div></div>`;
 function rPizarra(){const ul=document.getElementById("pizarra");if(!ul)return;
  const extra=OTROS.filter(p=>p.stk&&p.hay).slice(0,2).map(p=>`<li><span>${p.n.replace(/ pack 12U$/i,"")}</span><b>${plata(p.tr[0]?p.tr[0][1]:0)}</b></li>`);
  if(OTROS.some(p=>!p.stk))extra.push(`<li><span>Masas de empanada</span><b>por encargo</b></li>`);
